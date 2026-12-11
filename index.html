@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>HUMAN 2050 | 3D 연구소</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23142a44'/%3E%3Cpath d='M9 7v18M23 7v18M9 16h14' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body class="intro">
+<div id="stage"></div>
+<div id="pins"></div>
+<section id="intro"><div class="in">
+  <h1>HUMAN 2050</h1>
+  <h2>사람을 연구하는 곳, 안으로 걸어 들어가 보세요</h2>
+  <p>건물을 들어 올려 지하 2층부터 8층까지 내려다보고, 공간을 골라 실제 눈높이로 둘러볼 수 있습니다.</p>
+  <ul><li><b>55곳</b>둘러볼 공간</li><li><b>108 × 64 m</b>건물 크기</li><li><b>56 m</b>높이</li></ul>
+  <button id="enter" class="primary" disabled>연구소를 짓는 중…</button>
+</div></section>
+<header class="brand"><strong>HUMAN 2050</strong><span id="where">외관</span></header>
+<div class="top"><button id="mute" aria-pressed="false">소리 끄기</button><button id="night" aria-pressed="false">밤</button><button id="auto" aria-pressed="false">자동 회전</button></div>
+<canvas id="map" width="340" height="216" role="img" aria-label="1층 평면도. 클릭하면 그 자리로 이동합니다."></canvas>
+<nav id="spaces" aria-label="공간 목록"></nav>
+<article id="card" hidden><button id="cardx" aria-label="닫기">✕</button><h2></h2><p></p><ul></ul><button id="go" class="primary">공간 들어가기</button></article>
+<nav class="dock" id="dock" aria-label="시점">
+  <button data-view="overview" class="on">전체</button><button data-view="front">정면</button><button data-view="back">후면</button><button data-view="left">좌측</button><button data-view="right">우측</button><button data-view="top">위</button>
+  <i></i><button id="open" class="key">건물 열기</button><button id="walk" class="key">걸어서 둘러보기</button>
+</nav>
+<nav class="dock" id="walkdock" aria-label="걷기"><button id="curtain" hidden>커튼</button><button id="getoff" class="key" hidden>차에서 내리기 (F)</button><button id="cam3">3인칭으로</button><button id="exit" class="key">나가기</button></nav>
+<p id="tip" role="status"></p>
+<nav id="floors" aria-label="층 선택"></nav>
+<div id="lift" hidden><b>엘리베이터</b><div></div></div>
+<button id="secret" hidden>살펴보기 (E)</button>
+<section id="pc" role="dialog" aria-modal="true" aria-labelledby="pch" hidden><header><h2 id="pch">컴퓨터</h2><button id="pcx" aria-label="닫기">✕</button></header><nav aria-label="컴퓨터 메뉴"></nav><main></main></section>
+<div id="joy"><i></i></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
