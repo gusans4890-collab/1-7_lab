@@ -1,0 +1,21 @@
+// 로비·지하 1~2층·차량 승강기 점검: node testb2.mjs <screenshot dir>
+import { chromium } from 'playwright-core';
+const o = process.argv[2], br = await chromium.launch({ channel: 'chrome', headless: true, args: ['--use-angle=d3d11', '--ignore-gpu-blocklist', '--enable-gpu'] });
+const pg = await br.newPage({ viewport: { width: 1280, height: 720 } }); pg.setDefaultTimeout(8000);
+pg.on('console', m => /error|warn/.test(m.type()) && console.log(m.text().slice(0, 400))); pg.on('pageerror', e => console.log('ERR', e.message, e.stack?.slice(0, 300)));
+const N = Math.PI, w = t => pg.waitForTimeout(t), P = () => pg.evaluate(() => [__t.pos.x, __t.pos.y, __t.pos.z].map(x => +x.toFixed(1)).join(',')), sh = n => pg.screenshot({ path: `${o}/u_${n}.png` }), T = () => pg.evaluate(() => { const b = document.querySelector('#secret'); return b.hidden ? '-' : b.textContent; });
+const look = async (...a) => { await pg.evaluate(a => __t.look(...a), a); await w(700); }, key = async (k, t) => { await pg.keyboard.down(k); await w(t); await pg.keyboard.up(k); };
+const go = async (n, x, z, y, f, t = 1500) => { await look(x, z, f, y); const a = await P(); await key('KeyW', t); console.log(n, a, '→', await P()); };
+const ride = async (n, to) => { await pg.evaluate(t => __t.goLift(t), to); await w(500); for (let i = 0; i < 70; i++) { if (!await pg.evaluate(() => !!__t.rideNow())) break; await w(500); } console.log(n, await P()); };
+await pg.goto('http://127.0.0.1:5050/human2050/'); await pg.waitForSelector('#enter:not([disabled])', { timeout: 60000 }); await pg.click('#enter'); await w(3500);
+await pg.click('button[data-view=front]'); await w(2500); await sh('front'); await pg.click('#open'); await w(2500); await sh('f1');
+for (const n of [9, 10]) { await pg.click(`#floors button:nth-child(${n})`); await w(2200); await sh('plan' + n); } await pg.click('#floors button:nth-child(1)'); await w(2000); await pg.click('#walk'); await w(700);
+await go('정문→로비', 0, 34, 0, 1, 3500); await look(0, 26.5, 1, 0); await sh('lob'); await look(-16, 16, 1, N + .9); await sh('lob2'); await look(0, 39, 1, 0); await sh('ent');
+await look(15, -12, 1, 0); await sh('near1f'); console.log('1층 비밀 구역 근무자', await pg.evaluate(() => __t.WORKERS.filter(w => w.y == 0 && w.x > 11 && w.x < 24.5 && w.z < -8).length));
+await look(20, 1.4, 1, -N / 2); await ride('일반 1→B1', 9); await sh('lift1'); await go('B1 승강장 나가기', 28, 3, -N / 2, 10); await look(14, -17, 10, N / 2); await sh('park'); await look(-28, 12, 10, N / 2); await sh('caf'); await go('물품 창고', -23, -14, N / 2, 10); await sh('store'); await look(25, 1.4, 10, N / 2); await ride('B1→3층', 2);
+for (const [n, x, z, y] of [['clone', -39, -11.5, 0], ['mem', -26, -1, N / 2], ['alien', -39, 10, N], ['ufo', 33.5, -34, -2.5], ['robot', 44, 18, 0], ['office', -21, -23.5, N], ['hang', -12, 12, N]]) { await look(x, z, 9, y); await sh(n); }
+await look(-20, -31.5, 9, N / 2); console.log('회장 승강장', await P()); await go('간이 회장실 문', -21, -27, N, 9); await go('비밀 통로 문', -19.4, -36, 0, 9, 1200); await go('비밀 통로', -19, -40.4, -N / 2, 9, 9500); await sh('tun'); await go('극비 보관소 문', 33, -40, N, 9, 1200);
+await look(-9.5, 36.5, 9, -N / 2 - .5); await sh('cargo'); console.log('아래:', await T()); await pg.keyboard.press('KeyE'); await w(800); console.log('탑승:', await T()); await sh('in'); await pg.keyboard.press('KeyE'); await w(3000); await sh('up'); await w(3500); console.log('위:', await P(), await T()); await sh('top'); await key('KeyW', 2500); console.log('운전', await P()); await sh('drive'); await w(2500); await pg.keyboard.press('KeyF'); await w(500); console.log('내림', await P(), await T());
+await pg.evaluate(() => { __t.jeep.g.position.set(-5.5, -1.48, 38.5); __t.jeep.h = 3.14; }); await look(-5.5, 33.4, 1, N); console.log('위에서:', await T(), await P()); await pg.keyboard.press('KeyE'); await w(500); await pg.keyboard.press('KeyE'); await w(700); console.log(await T()); await w(6000); console.log('내려감', await P(), await pg.evaluate(() => __t.cg.y));
+console.log(await pg.evaluate(() => new Promise(r => { let n = 0, t = performance.now(); const f = () => { n++; performance.now() - t > 2000 ? r('fps ' + n / 2) : requestAnimationFrame(f); }; f(); })));
+await br.close();

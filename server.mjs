@@ -1,0 +1,4 @@
+import http from 'node:http';import fs from 'node:fs';import path from 'node:path';import{fileURLToPath}from'node:url';
+const root=path.dirname(fileURLToPath(import.meta.url)),ty={'.html':'text/html; charset=utf-8','.js':'text/javascript','.png':'image/png','.jpg':'image/jpeg','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.json':'application/json'};
+http.createServer((q,r)=>{let f;try{f=path.join(root,decodeURIComponent(q.url.split('?')[0]))}catch{r.writeHead(400);return r.end()}if(q.url=='/')f=path.join(root,'index.html');else if(q.url.split('?')[0].endsWith('/'))f=path.join(f,'index.html');
+ if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile()){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':ty[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(r)}).listen(5050,'127.0.0.1',()=>console.log('http://localhost:5050'));

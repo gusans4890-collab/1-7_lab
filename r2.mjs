@@ -1,0 +1,5 @@
+import http from 'http';import fs from 'fs';import{chromium}from'playwright-core';
+const srv=http.createServer((q,r)=>{const p='.'+q.url.split('?')[0];if(p.includes('..')||!fs.existsSync(p)){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':p.endsWith('.html')?'text/html':'text/javascript'});r.end(fs.readFileSync(p))}).listen(0,'127.0.0.1');await new Promise(r=>srv.on('listening',r));
+const br=await chromium.launch({channel:'chrome',headless:true,args:['--use-angle=d3d11','--ignore-gpu-blocklist','--enable-gpu']});
+for(const n of process.argv.slice(2)){const pg=await br.newPage();pg.on('console',m=>{if(m.type()!='log')console.log(n,m.text().slice(0,300))});pg.on('pageerror',e=>console.log(n,'ERR',e.message));try{await pg.goto(`http://127.0.0.1:${srv.address().port}/${n}.html`);await pg.waitForFunction('window.ready',null,{timeout:200000});fs.writeFileSync(n+'.png',Buffer.from((await pg.evaluate(()=>png())).split(',')[1],'base64'))}catch(e){console.log(n,e.message.slice(0,200))}await pg.close()}
+await br.close();srv.close();
