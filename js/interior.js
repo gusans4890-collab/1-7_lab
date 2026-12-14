@@ -48,11 +48,6 @@ const exec=h=>{for(const s of[-1,1])box(19.2,0,-27+s*1.36,2.6,h,.1,0x5c3f2d);box
 // 책이 꽂힌 벽면 책장. ax: 놓인 방향
 const bks=(ax,x,z,l)=>{const B=[0x8fa3b5,0xc9b79a,0x5d7387,0xb5695a,0xd9d2c4,0x7d9175],q=(u,y,d,ww,hh,dd,c)=>ax=='x'?box(x+u,y,z+d,ww,hh,dd,c):box(x+d,y,z+u,dd,hh,ww,c);q(0,0,-.33,l,2.6,.05,0x4a3225);for(const s of[-1,1])q(s*(l/2-.04),0,0,.08,2.6,.7,0x5c4030);for(let y=0;y<2.6;y+=.62){q(0,y,0,l,.07,.7,0x5c4030);if(y<2.4)for(let u=-l/2+.22;u<l/2-.15;u+=.26)q(u,y+.07,.1,.2,.36+(u*37%1+1)%1*.14,.4,B[Math.floor(wr()*6)])}};
 const hidden=()=>{box((11.7+18.1)/2,0,-32.7,6.4,4.6,.2,C.w);box((19.9+23.5)/2,0,-32.7,3.6,4.6,.2,C.w);box(19,2.6,-32.7,1.8,2,.2,C.w);for(const x of[12.92,14.98,17.04])bks('x',x,-32.25,2.04);for(const x of[20.78,22.5])bks('x',x,-32.25,1.7);DOORS.push({ax:'x',at:-32.7,c:19,w:1.8,y:0,lock:'연구 서가',sw:1});box(17.5,0,-34.2,.2,4.6,3,0x3a4046);for(const z of[-35.56,-32.84])box(22.1,0,z,2.6,4.6,.06,0x3a4046);box(23.42,0,-34.2,.06,4.6,2.7,0x3a4046);box(20.8,2.95,-34.2,.2,1.65,2.7,0x3a4046);box(19.1,4.5,-34.2,1.6,.05,.3,0x9fd0ff,'glow')};
-const zSeat=(x,z,a)=>{cyl(x,0,z,.06,.45,C.dk);cyl(x,.45,z,.3,.1,C.seat);box(x+.28*Math.sin(a),.5,z+.28*Math.cos(a),.46,.45,.08,C.seat,'wall',a)},XS=[],P2=Math.PI/2,zmat=(c,o={})=>Object.assign(new T.MeshStandardMaterial({color:c,roughness:.5,side:T.DoubleSide}),o),
- zmesh=(g,m,x,y,z,rx=0)=>{const k=new T.Mesh(g,m);k.position.set(x+TX,y+Y0,z+TZ);k.rotation.x=rx;k.receiveShadow=true;root.add(k);return k},
- zarc=(x,z,rr,y,h,t0,t1,m,hit)=>{zmesh(new T.CylinderGeometry(rr,rr,h,Math.max(8,Math.ceil((t1-t0)*24)),1,true,t0,t1-t0),m,x,y+h/2,z);if(hit)for(let t=t0;t<=t1+.001;t+=.3/rr){const u=x+TX+rr*Math.sin(t),v=z+TZ+rr*Math.cos(t);XS.push([u-.17,u+.17,v-.17,v+.17,Y0+y,Y0+y+h])}},
- zring=(x,z,y,r0,r1,m)=>zmesh(r0?new T.RingGeometry(r0,r1,96):new T.CircleGeometry(r1,96),m,x,y,z,P2),
- ztree=(x,z)=>{cyl(x,0,z,1.15,.6,C.w);cyl(x,.6,z,1.02,.02,0x4a3a2c);cyl(x,.6,z,.13,2.6,0x6b5540);for(let i=0;i<16;i++){const a=i*2.4,d=i?.5+rnd()*.9:0;sph(x+d*Math.cos(a),2.9+rnd()*1.5,z+d*Math.sin(a),.75+rnd()*.35,[0x4f7a3a,0x5f8a44,0x456d33][i%3])}};
 const human=(x,y,z,k,c,m)=>HUMANS.push({x:x+TX,y:y+Y0,z:z+TZ,k,c,m,g:root});
 // --- slab, floor tiles
 fbox(0,-1.6,-4,111,1.1,68,0xd5d6d6,[VH,LH,SH,[54,56,-23,28.2]]);fbox(0,-.5,-4,109,.4,65,C.ti,[VH,LH,SH,[54,56,-23,28.2]]);
@@ -87,59 +82,23 @@ for(let i=0;i<3;i++){const x=33.5+i*8,z=-31;cyl(x,0,z,1.8,.2,C.w);tor(x,.21,z,1.
 for(let k=0;k<3;k++)for(let i=0;i<4;i++)desk(34+i*5.6,-24+k*5.4,4,3);
 // 6 human simulation centre
 wall('x',-8,-24,24,{glass:1,fr:1,doors:[[0,6],[-18,3],[18,3]]});
-const CZ=-22,RR=10.2;{
- // 둥근 벽: 아래는 반투명 유리, 위는 흰 패널, 사이에 파란 띠. 앞(정문 쪽)과 양옆에 입구
- const gl=zmat(0xdfe7ea,{transparent:true,opacity:.5,depthWrite:false,roughness:.2}),wp=zmat(0xf1f2f3,{roughness:.85}),bl=new T.MeshBasicMaterial({color:0x4f95ff,side:T.DoubleSide});
- for(const[a,b]of[[.3,P2-.17],[P2+.17,3*P2-.17],[3*P2+.17,4*P2-.3]]){zarc(0,CZ,RR,0,2.45,a,b,gl,1);zarc(0,CZ,RR,2.45,.09,a,b,bl);zarc(0,CZ,RR,2.54,2.06,a,b,wp);zarc(0,CZ,RR-.05,3.6,.04,a,b,bl);
-  for(let t=a;t<=b+.001;t+=(b-a)/Math.max(1,Math.round((b-a)/.21)))box(RR*Math.sin(t)*.995,0,CZ+RR*Math.cos(t)*.995,.11,WH,.11,C.ti,'metal')}
- // 천장: 바깥 흰 고리, 빛 고리, 한 단 내려온 회색 고리, 가운데 큰 빛 원
- zring(0,CZ,4.5,6.8,RR+.3,zmat(0xf6f7f7,{roughness:.9}));zring(0,CZ,4.49,6.25,6.8,new T.MeshBasicMaterial({color:0xffffff,side:T.DoubleSide,toneMapped:false}));zring(0,CZ,4.3,3.5,6.25,zmat(0xdcdfe2,{roughness:.8}));
- zarc(0,CZ,6.25,4.3,.2,0,4*P2,zmat(0xd0d4d8));zarc(0,CZ,3.5,4.3,.2,0,4*P2,zmat(0xd0d4d8));zring(0,CZ,4.48,0,3.5,new T.MeshBasicMaterial({color:0xffffff,side:T.DoubleSide,toneMapped:false}));
- // 바닥 원 무늬
- zring(0,CZ,.008,9.45,9.7,zmat(0x5d656e));zring(0,CZ,.009,5.05,5.15,new T.MeshBasicMaterial({color:0x4f95ff}));zring(0,CZ,.009,4.05,4.13,new T.MeshBasicMaterial({color:0x4f95ff}));
- for(let k=0;k<8;k++){const t=k*P2/2+P2/4,m=7.4;box(m*Math.sin(t),.006,CZ+m*Math.cos(t),.05,.01,4.4,0x8a939c,'wall',t)}
- // 스캐너 파빌리온: 흰 기단, 기둥 넷, 카메라가 박힌 지붕판
- cyl(0,0,CZ,3,.26,C.w);cyl(0,.26,CZ,2.6,.18,C.w);cyl(0,.44,CZ,1.5,.02,0x2b3440);tor(0,.47,CZ,1.52,.04,P2,0,C.blue,1,M.glow);tor(0,.27,CZ,2.62,.035,P2,0,C.blue,1,M.glow);tor(0,.03,CZ,3.05,.04,P2,0,C.blue,1,M.glow);
- for(let k=0;k<4;k++){const t=k*P2+P2/2;cyl(2.2*Math.sin(t),.44,CZ+2.2*Math.cos(t),.26,3,0xf4f5f6)}
- for(const x of[-.75,.75]){box(x,.44,CZ-1.7,.22,2.9,.22,0x1c2229,'metal');box(x,.7,CZ-1.58,.06,2.4,.02,C.blue,'glow')}
- cyl(0,3.44,CZ,2.75,.34,0xf4f5f6);tor(0,3.42,CZ,2.05,.05,P2,0,C.blue,1,M.glow);for(let k=0;k<14;k++){const t=k/14*4*P2;box(2.4*Math.sin(t),3.32,CZ+2.4*Math.cos(t),.14,.1,.14,0x1c2229,'metal')}
- for(const t of[.4,2.5,4.6])cyl(1.6*Math.sin(t),3.78,CZ+1.6*Math.cos(t),.035,.52,C.ti,'metal');
- human(0,.47,CZ,1.1,0x6b7884,'wall');
- // 벽을 따라 휜 책상과 모니터
- for(const[a,b]of[[.5,1.15],[5.13,5.78],[2.02,2.62],[3.66,4.26]]){const n=5,R1=8.55;for(let i=0;i<n;i++){const t=a+(b-a)*(i+.5)/n,l=R1*(b-a)/n+.04,x=R1*Math.sin(t),z=CZ+R1*Math.cos(t);box(x,0,z,l,.9,.65,C.w,'wall',t);box(x,.9,z,l+.02,.05,.8,0xf7f7f5,'wall',t);box((R1-.33)*Math.sin(t),.6,CZ+(R1-.33)*Math.cos(t),l,.04,.02,C.blue,'glow',t)}
-  for(const f of[.2,.5,.8]){const t=a+(b-a)*f,m=R1+.12;box(m*Math.sin(t),.95,CZ+m*Math.cos(t),.06,.55,.06,C.dk);box(m*Math.sin(t),1.08,CZ+m*Math.cos(t),.82,.5,.05,C.dk,'wall',t);box((m-.04)*Math.sin(t),1.11,CZ+(m-.04)*Math.cos(t),.76,.44,.02,0x9cc5ee,'glow',t);const c=R1-1.05;zSeat(c*Math.sin(t),CZ+c*Math.cos(t),t+Math.PI);if(f!=.8)work(c*Math.sin(t),CZ+c*Math.cos(t),0xffffff,t+Math.PI)}}
- // 세워 둔 홀로그램 화면
- for(const t of[1.28,1.86,4.42,5.0]){const m=7.1,x=m*Math.sin(t),z=CZ+m*Math.cos(t);cyl(x,0,z,.32,.04,C.ti,'metal');cyl(x,0,z,.04,1.55,C.ti,'metal');box(x,1.5,z,1.75,1.1,.03,0xa8cdf0,'holo',t);box(x,1.5,z,1.8,.03,.05,C.ti,'metal',t);box(x,2.6,z,1.8,.03,.05,C.ti,'metal',t);
-  for(const[o,h]of[[-.45,.55],[.15,.3],[.5,.42]])box(x+Math.cos(t)*o,1.7,z-Math.sin(t)*o,.36,h,.02,C.blue,'glow',t)}
- // 뒤쪽 디지털 트윈 룸 출입문
- box(0,0,CZ-RR+.25,4.6,3.1,.12,0x1d3550,'metal');for(const x of[-2.3,0,2.3])box(x,0,CZ-RR+.2,.08,3.1,.16,C.ti,'metal');box(0,3.1,CZ-RR+.2,4.7,.08,.16,C.blue,'glow');
-}
+const CZ=-22;tube(0,CZ,8.5,WH);cyl(0,0,CZ,8.4,.06,0xf1f2f3);cyl(0,.06,CZ,3,.3,C.w);cyl(0,.36,CZ,2.3,.05,0x59616a);tor(0,.38,CZ,2.6,.05,Math.PI/2,0,C.blue,1,M.glow);tor(0,.08,CZ,6.6,.05,Math.PI/2,0,C.blue,1,M.glow);
+tor(0,4.2,CZ,2.9,.26,Math.PI/2,0,0xeff1f2,1,M.wall);for(let k=0;k<4;k++){const a=.785+k*1.571;box(2.9*Math.cos(a),0,CZ+2.9*Math.sin(a),.4,4.3,.4,C.ti,'metal')}human(0,.4,CZ,1.1,0x6b7884,'wall');for(const s of[-1,1]){box(s*5.6,.7,CZ+2.5,1.8,1.3,.06,0xa8cdf0,'holo');desk(s*5.4,CZ+4,2.2,1);person(s*4.6,CZ+.6)}
 for(const s of[-1,1]){wall('z',s*11.5,-36,-8,{glass:1,fr:1,doors:[[-22,3]]});wall('x',-22-s*2,s<0?-24:11.5,s<0?-11.5:24,{glass:s<0?1:0,doors:[[s*14,2.4]]});}
 cyl(-18,0,-30,3,.25,C.w);tor(-18,.27,-30,2.6,.04,Math.PI/2,0,C.blue,1,M.glow);human(-18,.3,-30,1.7,0x62a4f5,'holo');for(let i=0;i<5;i++)box(-18+(i-2)*2.2,.8,-35.4,2.1,2.6,.08,0x4d6d90);person(-14,-27);person(-21,-26);
 for(let r=0;r<2;r++)for(let i=0;i<3;i++){const x=-21+i*3.6,z=-11.5-r*4.6;cyl(x,0,z,1.2,.12,0xe3e8ec);chair(x,z+.3);box(x,.9,z-.9,1.7,1,.06,0x9cc5ee,'glow')}
 desk(17,-29.8,6,4);desk(18,-27,7,4);hidden();person(13.5,-29);person(22,-28.8);bench(17.5,-17,7);desk(17,-12,5,2);person(21,-12);
 // 0 atrium
-{const P=Math.PI;
- cyl(0,0,5,4.5,.2,C.w);cyl(0,.2,5,3.7,.2,C.w);tor(0,.02,5,4.56,.04,P2,0,C.blue,1,M.glow);tor(0,.41,5,3.72,.035,P2,0,C.blue,1,M.glow);cyl(0,.4,5,2.5,.05,0x2b3440);
- // 짙은 유리 원통 속에 줄무늬 홀로그램이 선다
- zmesh(new T.CylinderGeometry(2.4,2.4,6.5,64,1,true),Object.assign(zmat(0x152131,{transparent:true,opacity:.8,depthWrite:false,roughness:.15,metalness:.4}),{side:T.FrontSide}),0,3.7,5).renderOrder=-1;
- for(let k=0;k<4;k++){const t=k*P2+P2/2;cyl(2.42*Math.sin(t),.4,5+2.42*Math.cos(t),.05,6.5,0x2a3036,'metal')}
- human(0,.45,5,3,0x4f97f3,'holo');
- tor(0,7.3,5,3.05,.2,P2,0,0xd5d9dd,2.4);tor(0,6.95,5,2.75,.06,P2,0,C.blue,1,M.glow);tor(0,7.68,5,3.3,.05,P2,0,C.blue,1,M.glow);
- for(const x of[-2.2,2.2])cyl(x,7.9,5,.025,26.4,C.ti,'metal');
- // 은색 원기둥이 꼭대기 천창까지 오른다
- for(const x of[-16.5,16.5])for(const z of[-2.5,5,12.4]){cyl(x,0,z,.5,34.3,0xd3d7db,'metal');cyl(x,0,z,.62,.12,C.ti,'metal')}
- // 바닥의 파란 빛줄
- for(const s of[-1,1])for(const[a,b,c,d]of[[3.6,8.3,11,14],[3.4,1.6,12,-3.4]]){const dx=s*(c-a),dz=d-b;box(s*(a+c)/2,.005,(b+d)/2,.1,.02,Math.hypot(dx,dz),C.blue,'glow',Math.atan2(dx,dz))}
-}
+for(const[a,r]of[[4.6,.35],[3.4,.6]]){cyl(0,0,5,a,r,C.w)}cyl(0,.6,5,3,.05,0x4e565e);tor(0,.66,5,3.05,.05,Math.PI/2,0,C.blue,1,M.glow);human(0,.8,5,3.2,0x4f97f3,'holo');tube(0,5,3.2,7);tor(0,7,5,3.2,.2,Math.PI/2,0,C.ti);for(let k=0;k<4;k++)box(3.2*Math.cos(.785+k*1.571),0,5+3.2*Math.sin(.785+k*1.571),.2,7,.2,C.ti,'metal');
+for(const[x,z]of[[-15,13],[15,13],[-15,6],[15,-3]]){cyl(x,0,z,.45,8.5,C.ti,'metal')}for(const x of[-15,15])for(const z of[13])box(0,8.5,13,30.5,.35,.35,C.ti,'metal');
 // 안내 데스크
-for(let i=0;i<7;i++){const a=(i-3)*.31,x=10.5+3.6*Math.sin(a),z=3.2+3.6*Math.cos(a);box(x,0,z,1.2,1.05,.75,0xf4f4f2,'wall',a);box(x,1.05,z,1.28,.06,.95,0xf7f7f5,'wall',a);box(x+.39*Math.sin(a),.2,z+.39*Math.cos(a),1.24,.05,.02,C.blue,'glow',a)}
-for(const x of[9.6,11.4]){const z=6.6;box(x,1.12,z,.75,.45,.05,C.dk);box(x,1.15,z-.03,.68,.38,.02,0x9cc5ee,'glow')}box(10.5,0,2.6,5,2.6,.3,0x24384f);plant(18,8.4);for(const s of[-1,1]){ztree(s*13,10.9);box(s*8.6,0,10.9,3.2,.42,1,C.w);box(s*8.6,.42,10.9,3.3,.08,1.1,0xb08a62)}
+for(let i=0;i<7;i++){const a=(i-3)*.31,x=10.5+3.6*Math.sin(a),z=3.2+3.6*Math.cos(a);box(x,0,z,1.2,1.05,.75,0xf4f4f2,'wall',a);box(x,1.05,z,1.28,.06,.95,0x6b5540,'wall',a);box(x+.39*Math.sin(a),.2,z+.39*Math.cos(a),1.24,.05,.02,C.blue,'glow',a)}
+for(const x of[9.6,11.4]){const z=6.6;box(x,1.12,z,.75,.45,.05,C.dk);box(x,1.15,z-.03,.68,.38,.02,0x9cc5ee,'glow')}box(10.5,0,2.6,5,2.6,.3,0x24384f);plant(18,8.4);for(const x of[7.5,13.5])box(x,0,10.6,3,.45,1,C.w);
 // 보안 검색대
 for(const x of[-1.25,1.45])box(x,0,14.3,.18,2.25,.5,0x3a4652,'metal');box(.1,2.25,14.3,2.9,.22,.5,0x3a4652,'metal');box(.1,2.3,14.56,.6,.1,.02,0x4fd07a,'glow');
 box(4.2,0,14.4,1.5,.75,3,0x59616a,'metal');box(4.2,.75,14.4,1.4,.75,1.4,0xdfe3e6);box(4.2,.76,14.4,1,.5,1.42,C.dk);box(5.2,.75,14.9,.06,.6,.6,C.dk);box(5.24,.82,14.9,.02,.46,.5,0x9cc5ee,'glow');
 for(const[a,b]of[[-23.5,-1.34],[1.54,23.5]]){const c=(a+b)/2,l=b-a;box(c,.12,14.3,l,2.3,.06,C.gl,'glass');box(c,0,14.3,l,.12,.2,0x3a4652,'metal');box(c,2.42,14.3,l,.1,.16,0x3a4652,'metal');box(c,1.15,14.3,l,.1,.08,C.blue,'glow');const n=Math.round(l/2.2);for(let i=0;i<=n;i++)box(a+l*i/n,0,14.3,.1,2.5,.14,0x3a4652,'metal')}for(const x of[-1.25,1.45])box(x,0,13.4,.12,1.1,1.6,C.ti,'metal'),box(x,1.1,13.4,.16,.06,1.64,C.blue,'glow');
-for(const[x,z]of[[-21.5,17.5],[21.5,17.5],[21.5,-5.5]])plant(x,z);
+for(const[x,z]of[[-11,9.5],[-20,12.5]])box(x,0,z,4.5,.45,1.1,C.w);for(const[x,z]of[[-21.5,17.5],[21.5,17.5],[-14,9.5],[21.5,-5.5]])plant(x,z);
 for(let i=0;i<22;i++){const x=(rnd()-.5)*38,z=-6+rnd()*24;if(Math.hypot(x,z-5)>5.5&&!(x<-6&&z<2))person(x,z)}for(let i=0;i<5;i++)person(-6+i*3,22.5+rnd()*3);
 for(const x of[-18,18])plant(x,26.2);box(0,.005,21.2,.12,.02,13,C.blue,'glow');shaft(5.2);well(0);vip(0);
 // instancing
@@ -505,4 +464,4 @@ const cap=new T.Group();scene.add(cap);root=cap;L={};Y0=0;
 flush();slab.push(...cap.children);
 const lid=root=new T.Group();scene.add(lid);L={};Y0=0;fbox(0,39.42,-19,48.6,.2,21.6,0xf6f7f7,[EH]);box(0,39.42,5.6,37.8,.2,28.4,0xf6f7f7);fbox(-21.7,39.42,-31.6,5.4,.2,4,0xf6f7f7);flush();slab.push(...lid.children);
 const lid8=root=new T.Group();scene.add(lid8);L={};box(0,44.82,-19,48.6,.2,21.6,0xf6f7f7);box(0,44.82,5.6,37.8,.2,28.4,0xf6f7f7);box(-21.7,44.82,-31.6,5.4,.2,4,0xf6f7f7);flush();slab.push(...lid8.children);
-return{XS,TG:M.tint,PC,SCR,WORKERS,AL,DOORS,HUMANS,ups,cap,lid,lid8,slab}}
+return{TG:M.tint,PC,SCR,WORKERS,AL,DOORS,HUMANS,ups,cap,lid,lid8,slab}}
