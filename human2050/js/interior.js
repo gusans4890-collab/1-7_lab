@@ -33,7 +33,7 @@ const cab=(x,z,w)=>{box(x,0,z,w,2.2,.7,0xeceded);for(let i=1;i<w;i++)box(x-w/2+i
 const tor=(x,y,z,r,t,rx,ry,c,sc=1,m=M.metal)=>{const mm=m.clone();mm.color.set(c);const k=new T.Mesh(new T.TorusGeometry(r,t,16,72),mm);k.position.set(x+TX,y,z+TZ);k.rotation.set(rx,ry,0);k.scale.set(1,1,sc);k.castShadow=k.receiveShadow=true;k.position.y+=Y0;root.add(k)};
 const plant=(x,z)=>{cyl(x,0,z,.75,.7,C.w);for(let i=0;i<9;i++)sph(x+(rnd()-.5)*1.2,.6+rnd()*1.5,z+(rnd()-.5)*1.2,.35+rnd()*.25,[C.gr,0x83936c,0x5f7050][i%3])};
 const tube=(x,z,r,h)=>{const g=new T.Mesh(new T.CylinderGeometry(r,r,h,72,1,true),Object.assign(M.glass.clone(),{side:T.DoubleSide,opacity:.2}));g.material.color.set(C.gl);g.position.set(x+TX,h/2+Y0,z+TZ);root.add(g);tor(x,h,z,r,.09,Math.PI/2,0,C.ti);tor(x,.08,z,r,.09,Math.PI/2,0,C.ti)};
-const shaft=(h,upper)=>{for(const z of[1.4,4.6]){const q=z<3?1:-1;for(const s of[-1,1])box(22.6,0,z+s*1.53,2.4,h,.03,C.ti,'metal');box(upper?21.4:23.8,0,z,.03,h,3.06,C.ti,'metal');if(h>2.95)box(upper?23.8:21.4,2.95,z,.03,h-2.95,3.06,C.ti,'metal');for(const a of[-1,1])for(const b of[-1,1])if(b!=q||z<3)box(22.6+a*1.25,0,z+b*1.56,.1,h,.1,C.ti,'metal')}};
+const shaft=(h,upper)=>{for(const z of[1.4,4.6]){const q=z<3?1:-1;for(const s of[-1,1])box(22.6,0,z+s*1.53,2.4,h,.03,C.gl,'glass');box(upper?21.4:23.8,0,z,.03,h,3.06,C.gl,'glass');if(h>2.95)box(upper?23.8:21.4,2.95,z,.03,h-2.95,3.06,C.gl,'glass');for(const a of[-1,1])for(const b of[-1,1])if(b!=q||z<3)box(22.6+a*1.25,0,z+b*1.56,.1,h,.1,C.ti,'metal')}};
 // 전용 엘리베이터 승강로가 지나가는 자리를 비운 바닥판
 const SH=[21.35,23.85,-.25,6.25],LH=[19.79,23.41,-35.71,-32.09],VH=[-23.94,-21.26,-32.96,-30.24],EH=[17.86,20.54,-28.6,-25.4]; // 회장 전용 / 6~7층 전용 승강로 자리
 const fbox=(x,y,z,w,h,d,c,hs=[VH],i=0)=>{const x0=x-w/2,x1=x+w/2,z0=z-d/2,z1=z+d/2;for(;i<hs.length;i++){const[a,b,e,g]=hs[i];if(x1<=a||x0>=b||z1<=e||z0>=g)continue;const l=Math.max(x0,a),m=Math.min(x1,b);for(const[p,q,u,v]of[[x0,a,z0,z1],[b,x1,z0,z1],[l,m,z0,e],[l,m,g,z1]])if(q-p>.005&&v-u>.005)fbox((p+q)/2,y,(u+v)/2,q-p,h,v-u,c,hs,i+1);return}box(x,y,z,w,h,d,c)};
@@ -62,7 +62,14 @@ const wc=(x0,zd,dir=1,h=WH,wd=x0+2.6)=>{const z1=zd+dir*4.5,zm=zd+dir*2.25,Z=q=>
   for(const[o,w]of[[-.55,.75],[.6,.6]])box(cx+o,0,Z(2.9),w,2.1,.05,men?0x9db4c8:0xd8a7b1);box(cx,0,Z(3.5),.05,2.1,1.1,men?0x9db4c8:0xd8a7b1);
   for(const u of[-.45,.45]){cyl(cx+u,0,Z(3.9),.19,.42,C.w);box(cx+u,.42,Z(4.23),.4,.5,.15,C.w)}
   box(sx,0,Z(1.25),.5,.82,1.4,C.w);for(const q of[-.35,.35])cyl(sx,.82,Z(1.25+q),.15,.05,0xcfd6db,'metal');box(men?x0+1.91:x0+3.79,1.15,Z(1.25),.03,.85,1.3,0xcfe3ef,'metal');
-  if(men)for(const q of[.9,1.8])box(x0+.34,.45,Z(q),.26,.72,.4,C.w);box(cx,h-.24,zm,.3,.04,2.4,0xfff6e0,'glow')}},wcs=z1=>wc(-28,z1-4.5,1,WH,-25.4);
+  if(men)for(const q of[.9,1.8])box(x0+.34,.45,Z(q),.26,.72,.4,C.w);box(cx,h-.24,zm,.3,.04,2.4,0xfff6e0,'glow')}},// 층별 화장실: 남자는 왼쪽 날개, 여자는 오른쪽 날개 복도 끝에 4m 폭 한 칸씩
+ wc1=(xa,xb,zd,dir,men,h=WH)=>{const Z=q=>zd+dir*q,zm=Z(2.25),c=(xa+xb)/2,out=xa<0?xa:xb,inn=xa<0?xb:xa,so=Math.sign(out-c),fc=men?0xd5dde4:0xe6dde0,pc=men?0x9db4c8:0xd8a7b1,sw=(xb-xa)/2;
+  wall('x',zd,xa-.2,xb+.2,{doors:[[c,1]],solid:1,t:.15});for(const x of[xa-.06,xb+.06])box(x,0,zm,.12,h,4.5,C.w);box(c,0,Z(4.44),xb-xa+.3,h,.1,C.w);box(c,.004,zm,xb-xa,.02,4.4,fc);
+  for(let i=0;i<2;i++){const sx=xa+sw*(i+.5);box(sx,0,Z(2.95),sw-.14,2.1,.05,pc);cyl(sx,0,Z(3.95),.19,.42,C.w);box(sx,.42,Z(4.28),.42,.5,.15,C.w);box(sx,2.3,Z(3.7),.2,.04,.2,0xfff6e0,'glow')}box(xa+sw,0,Z(3.7),.05,2.1,1.5,pc);
+  const ix=inn+so*.3;box(ix,0,Z(1.5),.5,.82,1.9,C.w);for(const q of[1,2])cyl(ix,.82,Z(q),.15,.05,0xcfd6db,'metal');box(inn+so*.05,1.15,Z(1.5),.03,.85,1.8,0xcfe3ef,'metal');
+  if(men)for(const q of[.8,1.5,2.2])box(out-so*.17,.45,Z(q),.26,.72,.4,C.w);else{box(out-so*.25,0,Z(1.5),.45,.45,1.4,0xd8a7b1);box(out-so*.04,1.1,Z(1.5),.03,1,1.2,0xcfe3ef,'metal')}
+  box(c,h-.24,zm,.3,.04,2.6,0xfff6e0,'glow')},
+ wcs=(z1,z2=z1)=>{wc1(-27.75,-24.6,z1-4.5,1,1);wc1(24.6,27.75,z2-4.5,1,0)};
 const human=(x,y,z,k,c,m)=>HUMANS.push({x:x+TX,y:y+Y0,z:z+TZ,k,c,m,g:root});
 // --- slab, floor tiles
 fbox(0,-1.6,-4,111,1.1,68,0xd5d6d6,[VH,LH,SH,[54,56,-23,28.2]]);fbox(0,-.5,-4,109,.4,65,C.ti,[VH,LH,SH,[54,56,-23,28.2]]);
@@ -180,7 +187,7 @@ rail('z',-24,2,20);edge(-18.9,1,20);
 for(const s of[-1,1]){const X=x=>s*x,xr=(a,b)=>s<0?[-b,-a]:[a,b];
  wall('z',s*24,20,28);
  wall('z',X(28),-36,28,{glass:1,fr:1,doors:[[12,3.4],[-9,3.4]]});wall('x',-4,...xr(28,54),{doors:[[X(31),2.4]]});
- if(s>0)plant(X(26.2),25.5)}wcs(27.6);
+ }wcs(27.6);
 wall('x',-35.88,-54,54,{t:.2});box(0,-.5,20,48,1.9,.1,C.gl,'glass');
 const chairY=(x,z,a)=>{cyl(x,0,z,.06,.45,C.dk);cyl(x,.45,z,.3,.1,C.seat);box(x+.28*Math.sin(a),.5,z+.28*Math.cos(a),.46,.45,.08,C.seat,'wall',a)};
 const table=(x,z,n=4,rr=.75)=>{cyl(x,.72,z,rr,.06,C.w);cyl(x,0,z,.07,.72,C.ti,'metal');cyl(x,0,z,.4,.04,C.ti,'metal');for(let i=0;i<n;i++){const a=i/n*6.283+.785;const u=x+(rr+.45)*Math.sin(a),v=z+(rr+.45)*Math.cos(a);chairY(u,v,a);if(wr()<.22)work(u,v,null,a)}};
@@ -301,7 +308,7 @@ for(let n=2;n<6;n++){
  flush();const k0=g.children.length;slab.push(...g.children);
  L={};Y0=y;edge(-18.9,n,Math.min(20,a1[2]));rail('z',-24,2,20);
  for(const s of[-1,1]){const X=x=>s*x,w=wingOf(n,s),xr=(p,q)=>s<0?[-q,-p]:[p,q];if(n==4&&s<0){wall('z',X(28),w[1],-4,{doors:[[-9,3.4]],solid:1});wall('z',X(28),-4,w[2],{doors:[[8,3.4]],solid:1})}else if(n==5&&s>0){wall('z',28,w[1],-4,{doors:[[-9,3.4]],solid:1});wall('z',28,-4,w[2],{doors:[[8,3.4]],solid:1})}else if(n==5){wall('z',-28,w[1],17,{doors:[[8,3.4],[-9,3.4]],solid:1});wall('z',-28,17,w[2],{doors:[[27,3]],solid:1})}else wall('z',X(28),w[1],w[2],{glass:1,fr:n<4,doors:[[8,3.4],[-9,3.4]]});wall('x',-4,...xr(28,w[0]),{doors:n==5&&s>0?[]:[[n==4&&s<0?-29.9:X(31),2.4]],solid:n==5||n==4&&s<0});
-  for(let z=w[1]+4;z<w[2];z+=9)box(X(w[0]-.5),0,z,.7,WH,.7,C.w);if(s>0)plant(X(26.2),w[2]-1.6)}wcs(a0[2]);
+  for(let z=w[1]+4;z<w[2];z+=9)box(X(w[0]-.5),0,z,.7,WH,.7,C.w)}wcs(a0[2],a1[2]);
  if(n==5){wall('x',-13,-28,24,{doors:[[0,3.4]],solid:1});wall('x',-13,24,28,{doors:[[25.9,1.7]],lock:{25.9:'임원 구역'},sw:1});wall('z',17.55,-29.5,-13,{t:.3});exec(6.18);box(23.2,.005,-23.4,2.4,.02,11.6,0x6a1f2a);box(25.9,.005,-15.9,2.4,.02,5.4,0x6a1f2a);box(24.55,.005,-17.4,5.1,.02,2.4,0x6a1f2a);for(const x of[24.7,27.1])box(x,0,-14.6,.2,2.3,.5,0x3a4652,'metal');box(25.9,2.3,-14.6,2.6,.22,.5,0x3a4652,'metal');box(25.9,2.36,-14.86,.6,.1,.02,0x4fd07a,'glow');sofa(18.6,-19,3.4,-Math.PI/2,0x3a2f2a);plant(18.8,-15);for(const z of[-16,-21,-26])box(27.5,0,z,.3,4.5,.6,0x5c3f2d);box(17.78,0,-19.3,.08,4.5,12,0x5c3f2d)}else wall('x',-13,-28,28,{glass:1,doors:[[0,5],[-18,3],[18,3]]});
  wall('x',-29.6,-24.2,24.2,{t:.3});for(const s of[-1,1]){const z=wingOf(n,s)[1];if(z<-31){sofa(26*s,z+(z<-40?4.2:2),2.6,0,0x7a8fa3);if(z<-40){table(26,z+2.2,0,.5);sofa(26,z+6.4,2.6,Math.PI,0x7a8fa3);plant(24.9,z+1)}}}
  for(const f of ROOM[n])f();
