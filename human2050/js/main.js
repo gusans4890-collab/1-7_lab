@@ -119,7 +119,16 @@ const inner = new T.Group(), base = new T.Group(), mid = new T.Group(), top = ne
 const lvl = e => { if (e < -9) return 8; if (e < -3) return 9; let i = 0; while (i < 7 && FL[i + 1] <= e + 1) i++; return i; }; // 0 = 1층
 scene.add(inner, ...lay, top, f8, crown);
 const facade = [], tintGlass = S({ color: 0x2a3238, roughness: .06, metalness: .6, envMapIntensity: .8, transparent: true, opacity: .96, depthWrite: false });
-const { TG, PC, SCR, WORKERS, AL, DOORS, HUMANS, ups, cap, lid, lid8, slab } = buildInterior(inner); top.add(cap); f8.add(lid); crown.add(lid8);
+const { XS, TG, PC, SCR, WORKERS, AL, DOORS, HUMANS, ups, cap, lid, lid8, slab } = buildInterior(inner); top.add(cap); f8.add(lid); crown.add(lid8);
+{ // 아트리움 꼭대기는 격자 천창처럼 밝게, 층마다 난간 끝에 흰 빛줄
+  const y = FL[6] - .5, g = ups[6], sky = new T.Mesh(new T.PlaneGeometry(48, 28), new T.MeshBasicMaterial({ color: 0xe6f0f8, side: T.DoubleSide })); sky.rotation.x = PI / 2; sky.position.set(0, y, 6); g.add(sky);
+  const bm = [], st = S({ color: 0xd9dde1, roughness: .35, metalness: .5 });
+  for (let x = -24; x <= 24.01; x += 3) bm.push([x, y - .2, 6, .16, .4, 28]); for (let z = -8; z <= 20.01; z += 3.5) bm.push([0, y - .14, z, 48, .28, .16]);
+  for (const [x, z] of [[0, -6.5], [0, 18.5]]) bm.push([x, y - .9, z, 48, .12, .12]);
+  const im = new T.InstancedMesh(BOX, st, bm.length), m4 = new T.Matrix4(); bm.forEach(([x, y, z, w, h, d], i) => im.setMatrixAt(i, m4.compose(V(x, y, z), new T.Quaternion(), V(w, h, d)))); g.add(im);
+  const lm = new T.MeshBasicMaterial({ color: 0xffffff });
+  for (let n = 1; n < 6; n++) for (const [x, z, w, d] of [[0, -7.97, 48, .04], [-23.97, 6, .04, 28], [23.97, 6, .04, 28]]) { const k = new T.Mesh(BOX, lm); k.scale.set(w, .09, d); k.position.set(x, FL[n] - .3, z); ups[n].add(k); }
+}
 const squeeze = x => Math.abs(x) <= 24 ? x : Math.sign(x) * (24 + (Math.abs(x) - 24) * .682); // 외관도 내부 폭에 맞춰 압축
 const castOf = ups.map(g => { const a = []; g?.traverse(m => { if (m.castShadow && !slab.includes(m)) a.push(m); }); return a; });
 slab.forEach(m => m.castShadow = false);
@@ -621,7 +630,7 @@ for (const p of staff) solid.push([p.g.position.x - .25, p.g.position.x + .25, p
 for (const w of WORKERS) solid.push([w.x - .25, w.x + .25, w.z - .25, w.z + .25, w.y, w.y + 1.5]);
 solid.push([-23.9, -21.25, -32.98, -30.22, -12, 45], [17.85, 20.5, -28.38, -25.62, 28.6, 45], [20.75, 23.45, -35.56, -32.84, -12, 4.6], [21.3, 23.95, .1, 2.7, -7, 34], [21.3, 23.95, 3.3, 5.9, -7, 34]);
 for (const d of doors) if (d.lock) { const k = /서가/.test(d.lock) ? .82 : .1; d.box = d.ax == 'x' ? [d.c - d.w / 2, d.c + d.w / 2, d.at - .1, d.at + k, d.y, d.y + 2.9] : [d.at - .1, d.at + k, d.c - d.w / 2, d.c + d.w / 2, d.y, d.y + 2.9]; solid.push(d.box); }
-solid.push(...ANX); secret.box = [-19, -18, -22.2, -19.8, FL[7], FL[7] + 2.6]; solid.push(secret.box);
+solid.push(...ANX, ...XS); secret.box = [-19, -18, -22.2, -19.8, FL[7], FL[7] + 2.6]; solid.push(secret.box);
 const body = FL.map((y, i) => solid.filter(b => b[5] > y + .3 && b[4] < (i == 8 ? -9 : i == 9 ? -2 : FL[i + 1] < 0 ? 45 : FL[i + 1]) + 1.7 && b[5] - b[4] > .04));
 const at = e => { if (e < -9) return 8; if (e < -3) return 9; let i = 7; while (i && FL[i] > e + .25) i--; return i; };
 const inCar = (o, x, z, q) => { const c = Math.cos(o.h), s = Math.sin(o.h), dx = x - o.x, dz = z - o.z; return Math.abs(dx * c - dz * s) < .95 + q && Math.abs(dx * s + dz * c) < 2.4 + q; };
@@ -1049,4 +1058,4 @@ function tick() {
 setNight(false); setFloor(1); dirty();
 { const [p, t] = target(); cam.position.copy(p); oc.target.copy(t); }
 R.compileAsync(scene, cam).catch(() => {}).finally(() => { const b = $('#enter'); b.disabled = false; b.textContent = '연구소 들어가기'; R.setAnimationLoop(tick); });
-window.__t = { fleet, cctv, cctvPick, cg, jeep, cargoGo, getOn, getOff, act: () => act, SCR, WORKERS, closePc, drapes, lvl, rideNow: () => ride,  pos, cam, ao, free, SP, ground, F2, FL, goLift, lifts, secret, push, doors, FEED,  floors, el: () => elev, look: (x, z, f, y) => { enter({ ...SP[0], f, sx: x, sz: z, yaw: y }); } };
+window.__t = { setPitch: p => pitch = p, fleet, cctv, cctvPick, cg, jeep, cargoGo, getOn, getOff, act: () => act, SCR, WORKERS, closePc, drapes, lvl, rideNow: () => ride,  pos, cam, ao, free, SP, ground, F2, FL, goLift, lifts, secret, push, doors, FEED,  floors, el: () => elev, look: (x, z, f, y) => { enter({ ...SP[0], f, sx: x, sz: z, yaw: y }); } };
