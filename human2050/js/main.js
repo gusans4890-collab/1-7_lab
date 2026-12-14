@@ -40,8 +40,7 @@ const SP = [
   ['메이커 스튜디오', 4, 39, 8, 30.5, 8, -PI / 2, '3D 프린터로 필요한 것을 바로 만들어 냅니다.', ['3D 프린터 10대','작업대']],
   ['미디어 스튜디오', 4, 39, -18, 30.5, -9, -PI / 2 + .5, '연구 이야기를 영상으로 만드는 촬영실입니다.', ['크로마키 세트','편집 데스크']],
   ['협업 오피스', 3, 0, -21, 0, -10.5, 0, '여러 팀이 함께 일하는 열린 사무실입니다.', ['업무 좌석','보관장']],
-  ['스카이 가든', 5, -39, 16, -30.5, 8, PI / 2, '건물 안에서 나무 사이를 걷는 공중 정원입니다.', ['나무','연못','벤치']],
-  ['연구원 숙소', 5, -39, -18, -30.5, -9, PI / 2 - .5, '연구원이 머무는 개인실 16개가 있습니다. 방마다 도어록이 있고, 회장은 모든 방에 들어갈 수 있습니다.', ['도어록 개인실 16개']],
+  ['연구원 숙소', 5, -39, -18, -30.5, -9, PI / 2 - .5, '연구원이 머무는 개인실 28개가 있습니다(501~528호). 방마다 도어록이 있고, 회장은 모든 방에 들어갈 수 있습니다.', ['도어록 개인실 28개']],
   ['스카이 레스토랑', 5, 42, 6, 30.5, 8, -PI / 2, '바깥을 내려다보며 식사하는 식당입니다.', ['테이블','바']],
   ['데이터 센터', 6, -37, -17, -30.5, -9, PI / 2 - .4, '연구소의 모든 기록이 모이는 서버실입니다.', ['서버','상황판']],
   ['통합 관제실', 6, 0, -21, 0, -10.5, 0, '연구소 전체를 한눈에 살피는 관제실입니다.', ['실시간 CCTV 16대', '전산 현황판']],
@@ -59,10 +58,10 @@ const SP = [
   ['비상구 계단', 1, -21.5, -3, -16.5, .4, PI / 2, '1층부터 6층까지 이어지는 비상계단입니다.', ['1~6층 연결']],
   ['옥상 정원', 7, 41, 6, 27.2, 4, -PI / 2, '분수와 나무 그늘이 있는 옥상 정원입니다. 엘리베이터 R층에서 내립니다.', ['분수', '꽃밭', '전망 난간']],
   ['하늘 산책로', 7, -36, 20, -27, 6, PI / 2 + 1, '나무 사이를 걷는 잔디 산책로입니다. 비상계단으로 올라올 수 있습니다.', ['잔디밭', '등나무 쉼터']],
-  ['벙커 상황실', 9, -14, -30, -14, -29, 0, '비상시 건물 전체를 지휘하는 방입니다.', ['상황판', '지휘석']],
+  ['벙커 상황실', 9, -14, -30, -14, -29, 0, '비상시 건물 전체를 지휘하는 방입니다. 비밀 통로로 차원 게이트 연구소와만 이어집니다.', ['상황판', '지휘석']],
   ['회장 주차장', 9, -12, 7, -17.5, -4, PI - .5, '회장 차량만 두는 전용 주차장입니다. 회장 전용 엘리베이터에서만 들어올 수 있고, 비밀 터널 끝의 차량 승강기를 타면 지하 1층 검문소 안쪽, 기계실로 꾸민 셔터로 나옵니다.', ['회장 차량', '비밀 터널', '차량 승강기']],
   ['지하 주차장 출입구', 1, 65, 22, 65, 48, 0, '건물 오른쪽에 붙은 주차장 출입구입니다. 입구와 출구가 나뉘어 있고, 경사로를 내려가면 지하 1층 주차장입니다.', ['주차장 경사로']],
-  ['연구원 전용 엘리베이터', 9, 22.1, -34.2, 27.5, -34.2, PI / 2, '지하 2층 연구원이 1층 비밀 구역을 오갈 때 타는 엘리베이터입니다.', ['1층 ↔ 지하 2층']],
+  ['연구원 전용 엘리베이터', 9, 21.6, -33.9, 27.5, -33.9, PI / 2, '지하 2층 연구원이 1층 비밀 구역을 오갈 때 타는 엘리베이터입니다.', ['1층 ↔ 지하 2층']],
   ['복제 인간 실험실', 9, -39, -24, -39, -12, 0, '사람을 복제해 키우는 실험실입니다. 캡슐 하나는 안에서 깨졌습니다.', ['복제 캡슐 12기', '깨진 캡슐', '수술대']],
   ['기억 이식실', 9, -39, -1, -27, -1, PI / 2, '한 사람의 기억을 꺼내 다른 사람에게 옮기는 곳입니다.', ['기억 추출 의자 6개', '뇌 홀로그램']],
   ['미확인 생명체 격리실', 9, -39, 16, -27, 13, PI / 2 + .5, '지구에서 온 것이 아닌 생명체를 가두어 둔 곳입니다.', ['격리실 4곳', '감시 요원']],
@@ -70,7 +69,7 @@ const SP = [
   ['전투 로봇 실험실', 9, 44, 4, 36, 6, -PI / 2, '사람을 대신해 싸우는 로봇을 만듭니다.', ['대형 로봇 4기', '조립대']],
   ['시간 역행 실험장', 9, 17, 8, 4, -4, -2.3, '고리 안에서 시간을 거꾸로 돌리는 실험을 합니다.', ['시간 고리']],
   ['극비 보관소', 9, 42, -25, 34, -35, -2.6, '추락한 비행체를 숨겨 둔 곳입니다. 회장 전용 엘리베이터에서 비밀 통로로 곧장 이어집니다.', ['추락 비행체', '비밀 통로']],
-  ['간이 회장실', 9, -18.3, -18, -18.5, -23, PI, '비상시 회장이 쓰는 지하 집무실입니다. 안쪽 문이 벙커 상황실로 이어집니다.', ['집무 책상', '상황실 문', '회장 전용 엘리베이터']],
+  ['간이 회장실', 9, -18.3, -18, -18.5, -23, PI, '비상시 회장이 쓰는 지하 집무실입니다.', ['집무 책상', '회장 전용 엘리베이터']],
   ['주차장', 10, 2, -8, 8, -17.5, PI / 2, '일반 엘리베이터로 내려오는 직원 주차장입니다. 차도 사람도 검문을 받아야 들어올 수 있습니다.', ['차량 검문소', '보안 검문실', '전기차 충전기']],
   ['지하 승강장', 10, 26, 3, 27, 3, -PI / 2, '1층부터 옥상까지 오가는 일반 엘리베이터를 타는 곳입니다.', ['엘리베이터 2대']],
   ['직원 식당', 10, 19, 15, 27.8, 9.6, PI, '승강장 바로 옆의 구내식당입니다. 엘리베이터에서 내려 곧장 들어갑니다.', ['식탁', '배식대']],
@@ -177,14 +176,14 @@ const boxIn = (g, w, h, d, x, y, z, m) => { const k = new T.Mesh(BOX, m); k.scal
 const TG2 = TG.clone(); TG2.color.set(0x2a3238);
 const doors = DOORS.map(d => {
   if (d.fire || d.lock) { // 여닫이: 비상구 방화문 / 도어록 방문
-    const g = d.pivot = new T.Group(), q = new T.Group(), w = d.w - .06, x = d.ax == 'x', m = d.fire ? S({ color: 0x9aa1a7, roughness: .45, metalness: .35 }) : doorWood, dk = S({ color: 0x23292f, roughness: .4, metalness: .4 });
+    const g = d.pivot = new T.Group(), q = new T.Group(), w = d.w - .06, x = d.ax == 'x', m = d.fire ? S({ color: 0x9aa1a7, roughness: .45, metalness: .35 }) : d.steel ? S({ color: 0x59626b, roughness: .3, metalness: .75 }) : doorWood, dk = S({ color: 0x23292f, roughness: .4, metalness: .4 });
     g.position.set(x ? d.c - w / 2 : d.at, d.y, x ? d.at : d.c + w / 2); g.add(q); q.rotation.y = x ? 0 : PI / 2; // q: +x 방향이 문짝
     if (/서가/.test(d.lock)) {
       const br = S({ color: 0x5c4030 }), bk = [0x8fa3b5, 0xc9b79a, 0x5d7387, 0xb5695a, 0xd9d2c4, 0x7d9175].map(c => S({ color: c })); boxIn(q, w, 2.58, .05, w / 2, 1.29, .12, S({ color: 0x4a3225 })); for (const u of [.04, w - .04]) boxIn(q, .08, 2.58, .7, u, 1.29, .45, br);
       for (let y = 0; y < 2.6; y += .62) { boxIn(q, w, .07, .7, w / 2, y + .035, .45, br); if (y < 2.4) for (let u = .22; u < w - .15; u += .26) boxIn(q, .2, .36 + (u * 37 % 1) * .14, .4, u, y + .27, .55, bk[Math.floor(u * 53 + y * 11) % 6]); }
       d.o = 0; (ups[lvl(d.y)] || inner).add(g); return d;
     }
-    boxIn(q, w, 2.9, .07, w / 2, 1.46, 0, m);
+    boxIn(q, w, 2.9, d.steel ? .12 : .07, w / 2, 1.46, 0, m); if (d.steel) for (const y of [.5, 1.46, 2.42]) boxIn(q, w - .1, .08, .16, w / 2, y, 0, S({ color: 0x3a4148, roughness: .35, metalness: .8 }));
     for (const s of [-1, 1]) {
       if (d.fire) { boxIn(q, w * .8, .07, .05, w / 2, 1.05, s * .08, dk); boxIn(q, .2, .7, .02, w * .78, 1.75, s * .035, S({ color: 0x9fc4d8, roughness: .1 })); boxIn(q, .5, .09, .07, .3, 2.75, s * .06, dk); post(q, sign('방화문 · 닫힘 유지', .9, .2, '#b3261e', '#fff', .44), w / 2, 2.35, s * .04, s > 0 ? 0 : PI); }
       else { boxIn(q, .1, .28, .04, w - .12, 1.15, s * .06, dk); boxIn(q, .16, .03, .05, w - .16, 1.0, s * .09, steelL); for (let k = 0; k < 9; k++) boxIn(q, .016, .016, .006, w - .145 + (k % 3) * .025, 1.17 + Math.floor(k / 3) * .03, s * .082, ledB); post(q, sign(d.lock + (+d.lock ? '호' : ''), d.lock.length > 3 ? .7 : .5, .18, '#24384f', '#fff', .7), w / 2, 1.75, s * .04, s > 0 ? 0 : PI); }
@@ -233,39 +232,47 @@ const onEsc = (x, z, n) => { if (x < EX0 || x > EX1) return null; const w = ROWS
 /* 엘리베이터 2대: 1층은 홀 쪽(-x), 위층은 복도 쪽(+x)으로 문이 열린다 */
 const steel = S({ color: 0xc6cbd0, roughness: .32, metalness: .35 }), steelD = S({ color: 0x4a525a, roughness: .35, metalness: .6 }), mirror = S({ color: 0xdfe6ea, roughness: .05, metalness: .95 }), stone = S({ color: 0x3b3f45, roughness: .5 }), wood = S({ color: 0x8a6a4a, roughness: .6 }), led = new T.MeshBasicMaterial({ color: 0xfff6e6 }), blueL = new T.MeshBasicMaterial({ color: 0x5aa2ff });
 const gls = S({ color: 0xd5e6ee, roughness: .06, transparent: true, opacity: .14, depthWrite: false });
-const lifts = [{ cx: 22.6, z: 1.4, stops: [0, 1, 2, 3, 4, 5, 6, 9] }, { cx: 22.6, z: 4.6, stops: [0, 1, 2, 3, 4, 5, 6, 9] }, { cx: -22.6, z: -31.6, stops: [7, 8], vip: 1 }, { cx: 19.2, z: -27, stops: [5, 6, 7], ex: 1 }, { cx: 22.1, z: -34.2, stops: [0, 8], lab: 1 }].map(({ cx, z, stops, vip, ex, lab }) => {
+// 15인승: 일반·임원 엘리베이터는 폭(z)을 1.25배로, 연구원 전용은 전체를 1.35배로. 벽은 불투명 금속 패널
+const lifts = [{ cx: 22.6, z: 1.4, stops: [0, 1, 2, 3, 4, 5, 6, 9], kz: 1.25 }, { cx: 22.6, z: 4.6, stops: [0, 1, 2, 3, 4, 5, 6, 9], kz: 1.25 }, { cx: -22.6, z: -31.6, stops: [7, 8], vip: 1 }, { cx: 19.2, z: -27, stops: [5, 6, 7], ex: 1, kz: 1.25 }, { cx: 21.6, z: -33.9, stops: [0, 8], lab: 1, k: 1.35 }].map(({ cx, z, stops, vip, ex, lab, k = 1, kz = 1 }) => {
+  const pan = S({ color: vip ? 0x5c3f2d : 0xcdbf9f, roughness: .3, metalness: .7 }), gold = S({ color: 0xc9a85c, roughness: .25, metalness: .9 }), wd = S({ color: 0x5a3c2a, roughness: .45 }), hd = S({ color: 0xbfae86, roughness: .28, metalness: .85 }), gr = S({ color: 0x2a2d31, roughness: .3, metalness: .2 }), one = !stops.includes(0);
   const g = new T.Group(), ind = [], car = [];
-  boxIn(g, 2.2, .12, 2.2, 0, -.045, 0, vip || ex ? S({ color: vip ? 0x24406b : 0x6a1f2a }) : stone); boxIn(g, 2.2, .25, 2.2, 0, 2.56, 0, steelD);
+  boxIn(g, 2.2, .12, 2.2, 0, -.045, 0, vip || ex ? S({ color: vip ? 0x24406b : 0x6a1f2a }) : S({ color: 0xe8e4dc, roughness: .2, metalness: .1 })); if (!vip && !ex) { boxIn(g, 1.5, .006, 1.5, 0, .018, 0, gr); boxIn(g, 1.56, .004, 1.56, 0, .016, 0, gold); } boxIn(g, 1.5, .02, 1.5, 0, 2.43, 0, new T.MeshBasicMaterial({ color: 0xfff2d8 })); boxIn(g, 2.2, .25, 2.2, 0, 2.56, 0, steelD);
   for (const [x, w] of [[0, 1.7]]) { boxIn(g, w, .03, .08, x, 2.42, .8, led); boxIn(g, w, .03, .08, x, 2.42, -.8, led); boxIn(g, .08, .03, 1.6, -.85, 2.42, 0, led); boxIn(g, .08, .03, 1.6, .85, 2.42, 0, led); }
   for (const s of [-1, 1]) {
-    boxIn(g, 2.1, 2.4, .03, 0, 1.23, s * 1.07, gls); for (const x of [-1.06, 1.06]) boxIn(g, .07, 2.45, .07, x, 1.22, s * 1.07, steel); boxIn(g, 2, .06, .06, 0, .98, s * .98, steelD); for (const x of [-.8, .8]) boxIn(g, .05, .05, .1, x, .98, s * 1.02, steelD);
-    for (const b of [-1, 1]) { boxIn(g, .03, 2.42, .46, s * 1.07, 1.21, b * .84, gls); boxIn(g, .07, 2.3, .06, s * 1.06, 1.15, b * .6, steel); } boxIn(g, .07, .06, 1.26, s * 1.06, 2.2, 0, steel);
+    boxIn(g, 2.1, 2.4, .03, 0, 1.23, s * 1.07, pan); boxIn(g, 1.96, 1, .02, 0, .5, s * 1.05, wd); boxIn(g, 1.96, .04, .03, 0, 1.01, s * 1.04, gold); for (const x of [-1.06, 1.06]) boxIn(g, .07, 2.45, .07, x, 1.22, s * 1.07, steel); boxIn(g, 1.9, .06, .06, 0, .92, s * .96, gold); for (const x of [-.8, .8]) boxIn(g, .05, .05, .1, x, .92, s * 1.01, gold);
+    for (const b of [-1, 1]) { boxIn(g, .03, 2.42, .46, s * 1.07, 1.21, b * .84, pan); boxIn(g, .07, 2.3, .06, s * 1.06, 1.15, b * .6, steel); } boxIn(g, .07, .06, 1.26, s * 1.06, 2.2, 0, steel);
     const p = sign('1', .5, .2, '#0b1119', '#ff9a3c', .8); post(g, p, s * 1.03, 2.28, 0, -s * PI / 2); ind.push(p);
-    car.push([-1, 1].map(b => { const k = boxIn(g, .04, 2.18, .58, s * 1.1, 1.09, b * .29, steel); k.userData.b = b; return k; }));
+    car.push(one && s < 0 ? (boxIn(g, .04, 2.42, 2.1, s * 1.07, 1.21, 0, S({ color: 0xcfd8de, roughness: .05, metalness: 1 })), []) : [-1, 1].map(b => { const k = boxIn(g, .04, 2.18, .58, s * 1.1, 1.09, b * .29, hd); k.userData.b = b; return k; }));
   }
   // 조작반
   boxIn(g, .34, 1.1, .03, -.72, 1.35, 1.03, steelD); for (let i = 0; i < 6; i++) { const b = sign(String(i + 1), .1, .1, '#e9eef3', '#14222f', .7); post(g, b, -.79 + (i % 2) * .14, 1.12 + Math.floor(i / 2) * .16, 1.01, PI); }
   const p = sign('1', .24, .14, '#0b1119', '#ff9a3c', .8); post(g, p, -.72, 1.74, 1.01, PI); ind.push(p);
   const cable = [-.15, .15].map(x => boxIn(g, .04, 1, .04, x, 3, 0, steelD));
-  g.position.set(cx, 0, z); inner.add(g);
+  g.position.set(cx, 0, z); g.scale.set(k, 1, k * kz); inner.add(g);
   // 층마다 승강장 문
   const hall = FL.map((y, i) => {
     if (!stops.includes(i)) return [];
-    const h = new T.Group(), s = i ? 1 : -1; h.position.set(cx + s * 1.3, y, z); (ups[i] || inner).add(h);
-    for (const b of [-1, 1]) { boxIn(h, .04, 2.9, .66, 0, 1.45, b * .95, gls); boxIn(h, .2, 2.34, .08, s * .02, 1.17, b * .62, steel); boxIn(h, .1, 2.95, .06, 0, 1.47, b * 1.27, steel); }
-    boxIn(h, .2, .08, 1.32, s * .02, 2.3, 0, steel); boxIn(h, .04, .6, 1.24, 0, 2.62, 0, gls); boxIn(h, .1, .06, 2.6, 0, 2.93, 0, steel); boxIn(h, .1, .3, .78, s * .03, 2.56, 0, steelD); boxIn(h, .26, .03, 1.2, 0, .015, 0, steelD);
+    const h = new T.Group(), s = i ? 1 : -1; h.position.set(cx + s * 1.3 * k, y, z); h.scale.set(1, 1, k * kz); (ups[i] || inner).add(h);
+    for (const b of [-1, 1]) { boxIn(h, .04, 2.9, .66, 0, 1.45, b * .95, gr); boxIn(h, .2, 2.34, .08, s * .02, 1.17, b * .62, steel); boxIn(h, .1, 2.95, .06, 0, 1.47, b * 1.27, steel); }
+    boxIn(h, .2, .08, 1.32, s * .02, 2.3, 0, steel); boxIn(h, .04, .6, 1.24, 0, 2.62, 0, gr); boxIn(h, .1, .06, 2.6, 0, 2.93, 0, steel); boxIn(h, .1, .3, .78, s * .03, 2.56, 0, steelD); boxIn(h, .26, .03, 1.2, 0, .015, 0, steelD);
     const d = sign('1', .7, .24, '#0b1119', '#ff9a3c', .8); post(h, d, s * .09, 2.56, 0, s * PI / 2); ind.push(d);
     boxIn(h, .03, .3, .14, s * .09, 1.15, .95, steelD); boxIn(h, .02, .05, .05, s * .11, 1.2, .95, blueL); boxIn(h, .02, .05, .05, s * .11, 1.1, .95, blueL);
     if (vip || ex || lab) post(h, sign(vip ? '회장 전용' : lab ? '연구원 전용' : '임원 전용', .9, .26, '#5c3f2d', '#f0d890', .7), s * .1, 2.84, 0, s * PI / 2);
     post(h, sign(i == 9 ? 'B1' : i == 8 ? 'B2' : i == 6 && !vip && !ex ? 'RF' : i + 1 + 'F', .34, .26, '#b4bac0', '#24384f', .7), s * .09, 2.1, -.95, s * PI / 2);
-    return [-1, 1].map(b => { const k = boxIn(h, .05, 2.22, .59, -s * .03, 1.11, b * .295, steel); k.userData.b = b; return k; });
+    boxIn(h, .12, 2.42, .06, s * .02, 1.21, -.65, gold); boxIn(h, .12, 2.42, .06, s * .02, 1.21, .65, gold); boxIn(h, .12, .06, 1.36, s * .02, 2.42, 0, gold);
+    return [-1, 1].map(b => { const k = boxIn(h, .05, 2.22, .59, -s * .03, 1.11, b * .295, hd); k.userData.b = b; return k; });
   });
-  return { cx, z, stops, vip, ex, lab, y: FL[stops[0]], v: 0, o: 0, g, ind, car, hall, cable };
+  return { cx, z, stops, vip, ex, lab, k, y: FL[stops[0]], v: 0, o: 0, called: 0, trip: null, g, ind, car, hall, cable };
 });
+// 부드러운 운행: 출발과 정지가 매끄러운 S자 곡선(smootherstep)
+const liftGo = (l, i, dt) => { const y1 = FL[i]; if (Math.abs(l.y - y1) < .002 && !l.trip) { l.y = y1; l.v = 0; return true; } if (!l.trip || l.trip.y1 != y1) l.trip = { y0: l.y, y1, t: 0, T: Math.max(1.6, 1.4 + Math.sqrt(Math.abs(y1 - l.y)) * 1.15) };
+  const q = l.trip; q.t += dt; const u = Math.min(1, q.t / q.T); l.y = q.y0 + (q.y1 - q.y0) * u * u * u * (u * (u * 6 - 15) + 10); l.v = (q.y1 - q.y0) / q.T * 30 * u * u * (1 - u) * (1 - u); if (u >= 1) { l.y = y1; l.v = 0; l.trip = null; return true; } return false; };
+const liftAct = () => { const l = near2(); return l && !l.called && !drive ? { id: 'lift' + lifts.indexOf(l), text: '엘리베이터 부르기 (E)', fn: () => { l.called = 1; FX.beep([1000, 1400]); tip('엘리베이터를 불렀습니다'); } } : null; };
 const runLifts = dt => {
   const n2 = near2();
   for (const l of lifts) {
-    const at = FL.findIndex(y => Math.abs(y - l.y) < .03), mine = ride?.l == l, want = at >= 0 && (mine ? ride.open : n2 == l && at == lvl(elev)) ? 1 : 0;
+    const mine = ride?.l == l; if (!mine && n2 != l) l.called = 0; if (!mine && l.called && n2 == l && Math.abs(l.y - FL[lvl(elev)]) > .002) liftGo(l, lvl(elev), dt);
+    const at = FL.findIndex(y => Math.abs(y - l.y) < .03), want = at >= 0 && !l.trip && (mine ? ride.open : n2 == l && l.called && at == lvl(elev)) ? 1 : 0;
     l.o += Math.sign(want - l.o) * Math.min(Math.abs(want - l.o), dt * 1.3); const e = l.o * l.o * (3 - 2 * l.o);
     l.hall.forEach((d, i) => d.forEach(k => k.position.z = k.userData.b * (.295 + (i == at ? e : 0) * .56)));
     l.car.forEach((d, i) => d.forEach(k => k.position.z = k.userData.b * (.29 + (at >= 0 && i == (at ? 1 : 0) ? e : 0) * .54)));
@@ -283,8 +290,8 @@ post(inner, sign('보안 검색', 1.2, .22, '#1c2229', '#ffffff', .75), .1, 2.36
 FL.forEach((y, i) => { if (i > 6) return; const g = ups[i] || inner, a = sign('비상구', 1.5, .5, '#0f8a4a', '#fff', .66); i ? post(g, a, -24.4, y + 3.45, .4, -PI / 2) : post(g, a, -18.6, 3.45, .4, PI / 2); const b = sign(FN(i + 1), 1, .5, '#dfe1e2', '#24384f', .7); post(g, b, -21.45, y + 2.2, 1.83, PI); });
 
 /* 방 이름판: [글자, 층, x, z, 보는 방향] */
-for (const [s, n, x, z, ry, w = 1.8] of [['통합 관제실 · 관계자 외 출입금지', 6, 0, -12.72, 0, 4.6], ['데이터센터', 6, -27.7, -9, PI / 2, 2], ['보안구역 · 기밀 문서고', 6, -27.7, 8, PI / 2, 3.4], ['보안구역 · 관계자 외 출입금지', 6, -32.25, 8, PI / 2, 4.4], ['연구원 숙소', 5, -27.7, -9, PI / 2, 2], ['경호 본부', 6, 27.7, 8, -PI / 2, 2], ['연구 금고', 6, 27.7, -9, -PI / 2, 2], ['임원 구역 · 허가자 외 출입금지', 6, 26, -12.7, 0, 3.9], ['임원 구역', 7, 17.9, -10.6, PI / 2, 2], ['회장실', 8, -10.6, -6.5, PI / 2], ['회장실', 8, -15, -12.7, 0], ['경호 데스크', 7, 22, -8.75, PI, 2], ['경호 데스크', 8, 22, -8.75, PI, 2], ['경호 데스크', 8, -8.2, -3.96, PI, 1.6], ['회장 전용', 8, 17.9, -10.6, PI / 2, 2], ['회장 접견실', 8, 2.4, -4, PI, 2], ['대회의실', 7, 0, -9, PI, 2.4], ['대회의실', 7, -8, 1.2, PI, 2], ['대회의실', 7, 4, 1.2, PI, 2], ['소회의실', 7, 8.3, -3.6, -PI / 2], ['보안 회의실', 6, -27.7, 27, PI / 2, 2.4], ['피트니스 · 체육관', 5, 27.7, -9, -PI / 2, 2.6], ['스카이 레스토랑', 5, 27.7, 8, -PI / 2, 2.4], ['스카이 가든', 5, -27.7, 8, PI / 2, 2], ...[11.5, -.7, -12.9].flatMap((x, i) => [[`임원 비서실 ${i + 1}`, 7, x, -12.5, 0, 2], [`임원실 ${i + 1}`, 7, x + 3.8, -17.9, 0, 1.6]]), ['회장 주차장', 9, -23, -25.35, PI, 1.7], ['승강장 · 간이 회장실', 9, -23.2, -10.98, 0, 2], ['전기실', 10, 38, -27.8, 0, 1.4], ['기계실', 10, 42.6, -27.8, 0, 1.4], ['소방 설비실', 10, 47.2, -27.8, 0, 1.8], ['보안 검문실', 10, 41.75, 3, PI / 2, 2.4], ['차량 검문소', 10, 49.8, -18.25, PI / 2, 2.4], ['복제 인간 실험실', 9, -29, -38.75, PI, 2.2], ['차원 게이트 연구소', 9, 26.5, -38.8, PI, 2.4], ['복제 인간 실험실', 9, -39, -9.7, 0, 2.6], ['기억 이식실', 9, -39, -10.3, PI, 2.2], ['미확인 생명체 격리실', 9, -39, 7.7, PI, 2.8], ['극비 보관소', 9, 29.3, -21.5, -PI / 2, 2.2], ['시간 역행 실험장', 9, 2, -11.8, PI, 2], ['전투 로봇 실험실', 9, 33.7, 6, -PI / 2, 2.4], ['비밀 터널 · 차량 승강기', 9, -12, 24.5, PI, 3.2], ['엘리베이터', 10, 30.95, 3, PI / 2, 2], ['직원 식당', 10, 27.8, 7.8, PI, 2], ['물품 창고', 10, 27.8, -1.8, 0, 2], ['간이 회장실', 9, -18.6, -25.35, PI, 1.6], ['비밀 통로 · 극비 보관소', 9, -19.4, -38.15, 0, 2.6], ['극비 보관소', 9, 33, -38.75, PI, 1.8], ['비밀 통로 · 간이 회장실', 9, 33, -38.15, 0, 2.6], ['비축 창고', 9, -11, -25.3, PI], ['발전 · 공조실', 9, -3.5, -25.3, PI, 2.4]])
-  post(ups[n - 1], sign(s, w, .46, /보안구역/.test(s) ? '#b3261e' : /회장|임원|회의실/.test(s) ? '#4a3020' : n > 8 ? '#3a4046' : '#24384f', /회장|임원|회의실/.test(s) ? '#f0d890' : '#ffffff', .62), x, FL[n - 1] + 3.6, z, ry);
+for (const [s, n, x, z, ry, w = 1.8] of [['통합 관제실 · 관계자 외 출입금지', 6, 0, -12.72, 0, 4.6], ['데이터센터', 6, -27.7, -9, PI / 2, 2], ['보안구역 · 기밀 문서고', 6, -27.7, 8, PI / 2, 3.4], ['보안구역 · 관계자 외 출입금지', 6, -32.25, 8, PI / 2, 4.4], ['연구원 숙소', 5, -27.7, -9, PI / 2, 2], ['연구원 숙소', 5, -27.7, 8, PI / 2, 2], ['보안구역 · 관계자 외 출입금지', 1, 14, -23.74, 0, 3.4], ...[[1, -27, 23.1, -25.4], [2, -27, 23.1, -25.4], [3, -27, 15.2, -25.4], [4, -27, 15.2, -25.4], [5, -27, 33.2, -25.4], [6, -27, 33.2, -25.4], [10, 29.95, 20, 31.55]].flatMap(([n, x, z, xw]) => [['남자 화장실', n, x, z - .1, PI, 1.1], ['여자 화장실', n, xw, z - .1, PI, 1.1]]), ['남자 화장실', 7, -30.2, -25, 0, 1.1], ['여자 화장실', 7, -28.6, -25, 0, 1.1], ['경호 본부', 6, 27.7, 8, -PI / 2, 2], ['연구 금고', 6, 27.7, -9, -PI / 2, 2], ['임원 구역 · 허가자 외 출입금지', 6, 26, -12.7, 0, 3.9], ['임원 구역', 7, 17.9, -10.6, PI / 2, 2], ['회장실', 8, -10.6, -6.5, PI / 2], ['회장실', 8, -15, -12.7, 0], ['경호 데스크', 7, 22, -8.75, PI, 2], ['경호 데스크', 8, 22, -8.75, PI, 2], ['경호 데스크', 8, -8.2, -3.96, PI, 1.6], ['회장 전용', 8, 17.9, -10.6, PI / 2, 2], ['회장 접견실', 8, 2.4, -4, PI, 2], ['대회의실', 7, 0, -9, PI, 2.4], ['대회의실', 7, -8, 1.2, PI, 2], ['대회의실', 7, 4, 1.2, PI, 2], ['소회의실', 7, 8.3, -3.6, -PI / 2], ['보안 회의실', 6, -27.7, 27, PI / 2, 2.4], ['피트니스 · 체육관', 5, 27.7, -9, -PI / 2, 2.6], ['스카이 레스토랑', 5, 27.7, 8, -PI / 2, 2.4], ['스카이 가든', 5, -27.7, 8, PI / 2, 2], ...[11.5, -.7, -12.9].flatMap((x, i) => [[`임원 비서실 ${i + 1}`, 7, x, -12.5, 0, 2], [`임원실 ${i + 1}`, 7, x + 3.8, -17.9, 0, 1.6]]), ['회장 주차장', 9, -23, -25.35, PI, 1.7], ['승강장 · 간이 회장실', 9, -23.2, -10.98, 0, 2], ['전기실', 10, 38, -27.8, 0, 1.4], ['기계실', 10, 42.6, -27.8, 0, 1.4], ['소방 설비실', 10, 47.2, -27.8, 0, 1.8], ['보안 검문실', 10, 41.75, 3, PI / 2, 2.4], ['차량 검문소', 10, 49.8, -18.25, PI / 2, 2.4], ['복제 인간 실험실', 9, -29, -38.75, PI, 2.2], ['차원 게이트 연구소', 9, 26.5, -38.8, PI, 2.4], ['복제 인간 실험실', 9, -39, -9.7, 0, 2.6], ['기억 이식실', 9, -39, -10.3, PI, 2.2], ['미확인 생명체 격리실', 9, -39, 7.7, PI, 2.8], ['극비 보관소', 9, 29.3, -21.5, -PI / 2, 2.2], ['시간 역행 실험장', 9, 2, -11.8, PI, 2], ['전투 로봇 실험실', 9, 33.7, 6, -PI / 2, 2.4], ['비밀 터널 · 차량 승강기', 9, -12, 24.5, PI, 3.2], ['엘리베이터', 10, 30.95, 3, PI / 2, 2], ['직원 식당', 10, 27.8, 7.8, PI, 2], ['물품 창고', 10, 27.8, -1.8, 0, 2], ['간이 회장실', 9, -18.6, -25.35, PI, 1.6], ['비밀 통로 · 차원 게이트 연구소', 9, -.8, -38.15, 0, 3.2], ['극비 보관소', 9, 33, -38.75, PI, 1.8], ['보안구역', 9, 33, -38.15, 0, 1.6], ['비축 창고', 9, -11, -25.3, PI], ['발전 · 공조실', 9, -3.5, -25.3, PI, 2.4]])
+  post(ups[n - 1] || inner, sign(s, w, .46, /남자/.test(s) ? '#1b5fc4' : /여자/.test(s) ? '#c0392b' : /보안구역/.test(s) ? '#b3261e' : /회장|임원|회의실/.test(s) ? '#4a3020' : n > 8 ? '#3a4046' : '#24384f', /회장|임원|회의실/.test(s) ? '#f0d890' : '#ffffff', .62), x, FL[n - 1] + 3.6, z, ry);
 
 SECT.forEach(([s, c], i) => { if (i) post(ups[i], sign(`${i + 1}층  ${s}`, 4.6, .6, c, '#fff', .6), 12.5, FL[i] + 3.5, -12.6, 0); });
 
@@ -345,7 +352,7 @@ const U1 = FL[9], U2 = FL[8], CFEED = [FEED[0], FEED[2], FEED[3], FEED[4], FEED[
 const cctv = { big: -1, burst: 16, i: 0, on: false, hit: -1 }, cRT = new T.WebGLRenderTarget(1536, 864, { type: T.HalfFloatType }), cCv = document.createElement('canvas'), cTx = new T.CanvasTexture(cCv), cRay = new T.Raycaster();
 cCv.width = 2048; cCv.height = 1152; cTx.colorSpace = T.SRGBColorSpace; cTx.anisotropy = 8;
 const cWall = new T.Mesh(new T.PlaneGeometry(7.2, 4.05), new T.MeshBasicMaterial({ map: cRT.texture })), cLab = new T.Mesh(cWall.geometry, new T.MeshBasicMaterial({ map: cTx, transparent: true, toneMapped: false }));
-cWall.position.set(13.75, FL[7] + 2.33, -13.26); cLab.position.set(13.75, FL[7] + 2.33, -13.28); cWall.rotation.y = cLab.rotation.y = PI; ups[7].add(cWall, cLab);
+cWall.position.set(15.15, FL[7] + 1.95, -17.72); cLab.position.set(15.15, FL[7] + 1.95, -17.74); cWall.scale.setScalar(.62); cLab.scale.setScalar(.62); cWall.rotation.y = cLab.rotation.y = PI; ups[7].add(cWall, cLab);
 const drawCctv = () => {
   const k = cCv.getContext('2d'), one = cctv.big >= 0, n = one ? 1 : 4, W = 2048 / n, H = 1152 / n, z = one ? 2 : 1; k.clearRect(0, 0, 2048, 1152); k.strokeStyle = '#0b1119'; k.lineWidth = 8;
   for (let i = 0; i < n * n; i++) { const id = one ? cctv.big : i, X = i % n * W, Y = (i / n | 0) * H; k.strokeRect(X, Y, W, H); k.fillStyle = '#000a'; k.fillRect(X + 4, Y + H - 4 - 42 * z, W - 8, 42 * z); k.fillStyle = '#fff'; k.font = `600 ${26 * z}px Pretendard, sans-serif`; k.fillText(`CAM ${String(id + 1).padStart(2, '0')}  ${CFEED[id][0]}`, X + 16 * z, Y + H - 4 - 13 * z); k.fillStyle = '#ff4a4a'; k.beginPath(); k.arc(X + W - 28 * z, Y + H - 4 - 21 * z, 8 * z, 0, 7); k.fill(); }
@@ -356,7 +363,7 @@ const cctvPick = (x = 0, y = 0) => { if (!cctv.on) return -1; cRay.setFromCamera
 const cctvSet = i => { cctv.big = cctv.big >= 0 ? -1 : i; cctv.burst = 16; drawCctv(); FX.click(); };
 const cctvAct = () => { const i = cctvPick(); if (i < 0) return null; const text = cctv.big >= 0 ? 'CCTV 전체 화면 보기 (E)' : CFEED[i][0] + ' 크게 보기 (E)'; return { id: text, text, fn: () => cctvSet(i) }; };
 const runWallCctv = () => {
-  const on = walk && !ride && lvl(elev) == 7 && pos.x > 9.2 && pos.x < 17.8 && pos.z < -13; if (on && !cctv.on) cctv.burst = 16; cctv.on = on;
+  const on = walk && !ride && lvl(elev) == 7 && pos.x > 9.2 && pos.x < 17.8 && pos.z < -17.7; if (on && !cctv.on) cctv.burst = 16; cctv.on = on;
   if (!on || (cctv.burst > 0 ? cctv.burst-- < 0 : frames % 3)) return;
   const one = cctv.big >= 0, id = one ? cctv.big : cctv.i++ % 16, [, p, look] = CFEED[id], W = one ? 1536 : 384, H = one ? 864 : 216, a = ups[8].visible, b = ups[9].visible;
   ups[8].visible = p[1] < -7; ups[9].visible = p[1] < -2 && p[1] > -7; feedCam.position.set(...p); feedCam.lookAt(...look);
@@ -404,14 +411,18 @@ fetch(new URL('../assets/human.json', import.meta.url)).then(r => r.json()).then
 }).catch(e => console.error('human.json', e));
 
 /* 정원 */
-const TREES = [];
+const TREES = [], RD = [[-84, 60.2, 38, 46], [-84, -76, -72, 110], [-84, 85, -72, -64], [77, 85, -72, 110], [-84, 4, 102, 110], [70.4, 77, 102, 110]];
 {
   let s = 5; const r = () => (s = s * 16807 % 2147483647) / 2147483647;
   const g = new T.Group(), gm = S({ color: 0xa9c48c }); scene.add(g); // 주차장 경사로가 내려갈 자리(x 54.4~70.6, z -22.6~12)는 비워 둔다
   for (const [x0, x1, z0, z1] of [[-780, 54.4, -780, 780], [70.6, 780, -780, 780], [54.4, 70.6, -780, -22.6], [54.4, 70.6, 12, 780]]) { const m = new T.Mesh(new T.PlaneGeometry(x1 - x0, z1 - z0), gm); m.rotation.x = -PI / 2; m.position.set((x0 + x1) / 2, -1.64, (z0 + z1) / 2); m.receiveShadow = true; g.add(m); }
   const bx = [[-9.3, -1.62, -4, 127.4, .1, 100, 0xe4e3de], [71.8, -1.62, -4, 2.4, .1, 100, 0xe4e3de], [62.5, -1.62, -38.3, 16.2, .1, 31.4, 0xe4e3de], [62.5, -1.62, 29, 16.2, .1, 34, 0xe4e3de], [65.3, -1.6, 73.5, 10.2, .1, 73, 0x6f757b], [32.1, -1.6, 106, 56.2, .1, 8, 0x6f757b], ...Array.from({ length: 11 }, (_, i) => [65.3, -1.56, 42 + i * 6, .16, .05, 2.4, 0xf4f3ef]), ...Array.from({ length: 9 }, (_, i) => [8 + i * 6, -1.56, 106, 2.4, .05, .16, 0xf4f3ef])];
-  for (let z = 30; z < 102; z += 4) for (let x = -12; x < 12; x += 4) bx.push([x + 2, -1.55, z + 2, 3.92, .14, 3.92, 0xf0eee8, .96 + r() * .06]);
+  for (let z = 30; z < 102; z += 4) for (let x = -12; x < 12; x += 4) if (z != 38 && z != 42) bx.push([x + 2, -1.55, z + 2, 3.92, .14, 3.92, 0xf0eee8, .96 + r() * .06]);
   for (const k of [-1, 1]) bx.push([k * 32, -1.55, 72, 36, .34, 46, 0xf4f3ef]);
+  // 새 도로: 건물 앞(로비 ↔ 지하 주차장 입구)과 연구소를 한 바퀴 도는 길
+  for (const [x0, x1, z0, z1] of RD) { const X = x1 - x0 > z1 - z0, L = X ? x1 - x0 : z1 - z0; bx.push([(x0 + x1) / 2, -1.6, (z0 + z1) / 2, x1 - x0, .1, z1 - z0, 0x6f757b]);
+    for (let t = 3; t < L - 2; t += 6) if (!(X && z0 == 38 && Math.abs(x0 + t + 1.2) < 14)) bx.push(X ? [x0 + t + 1.2, -1.545, (z0 + z1) / 2, 2.4, .02, .16, 0xf4f3ef] : [(x0 + x1) / 2, -1.545, z0 + t + 1.2, .16, .02, 2.4, 0xf4f3ef]); }
+  for (let x = -11; x < 12; x += 1.6) bx.push([x, -1.54, 42, .8, .02, 7, 0xf4f3ef]); // 횡단보도
   inst(scene, BOX, S(), bx);
   for (const k of [-1, 1]) {
     const w = new T.Mesh(new T.BoxGeometry(34, .1, 44), S({ color: 0x3f7f9c, roughness: .06, metalness: .4, envMapIntensity: 1 }));
@@ -420,20 +431,20 @@ const TREES = [];
   const tk = [], lf = [], greens = [0x7fa865, 0x8fb674, 0x719a5b];
   for (let i = 0; i < 120; i++) {
     const a = r() * 6.283, d = 105 + r() * 130, x = Math.cos(a) * d * 1.15, z = Math.sin(a) * d * .95;
-    if (Math.abs(x) < 62 && z > 0 && z < 190 || x > 50 && x < 82 && z > 0 && z < 120) continue;
+    if (Math.abs(x) < 62 && z > 0 && z < 190 || x > 50 && x < 82 && z > 0 && z < 120 || RD.some(([a, b, c, d]) => x > a - 4 && x < b + 4 && z > c - 4 && z < d + 4)) continue;
     const h = 6 + r() * 8; tk.push([x, h * .25 - 1.6, z, .7, h * .5, .7, 0x8a745c]);
     for (const [ox, oy, q] of [[0, .75, 1], [.26, .6, .72], [-.25, .63, .7], [.02, .95, .6]])
       lf.push([x + ox * h * .6, h * oy - 1.6, z + ox * h * .4, h * .55 * q, h * .55 * q, h * .55 * q, greens[i % 3]]);
   }
-  for (let i = 0; i < 32; i++) for (const k of [-1, 1]) lf.push([k * 13.2, -1.15, 36 + i * 2, 1.8, 1.3, 1.9, greens[i % 2]]);
+  for (let i = 0; i < 32; i++) for (const k of [-1, 1]) if (i < 1 || i > 5) lf.push([k * 13.2, -1.15, 36 + i * 2, 1.8, 1.3, 1.9, greens[i % 2]]);
   inst(scene, new T.CylinderGeometry(.5, .6, 1, 10), S(), tk); TREES.push(...tk.map(o => [o[0], o[2]]));
   inst(scene, new T.IcosahedronGeometry(.5, 3), S(), lf);
 }
 
 /* 주차장 출입동: 건물 오른쪽에 붙은 1층 높이 건물. 입구와 출구가 따로 있고, 경사로 아래 구석에 회장 차량 승강기와 전용 셔터가 있다 */
-const ANX = [], anxDoor = { o: 0 }, inR = (x, z, L) => L.some(([a, b, c, d]) => x > a && x < b && z > c && z < d), inAnx = (x, z) => x > 53.9 && x < 71.6 && z > -23.5 && z < 38.2;
+const vipShut = [], ANX = [], anxDoor = { o: 0 }, inR = (x, z, L) => L.some(([a, b, c, d]) => x > a && x < b && z > c && z < d), inAnx = (x, z) => x > 53.9 && x < 71.6 && z > -23.5 && z < 38.2;
 const annY = (x, z) => x < 53.9 ? -6.4 : z > 28 ? Math.max(-1.58, (28 - z) * .158) : z > 16 || x < 60.3 && z > -3.4 ? 0 : Math.max(-6.4, (z - 16) * 6.4 / 29.5);
-const TUN = [[-16.8, -7.2, -1, 26], [-16.6, 71, 24.6, 34.7], [61.5, 71, -36, 34.7]], BAY = (x, z, e) => e > -9 && e < -5 && z > -40 && (x > 61.9 && x < 70.6 && z < -22.6 || x > 40.7 && x < 62 && z < -33.4 || x > 40.7 && x < 47.6 && z < -28.3 || x > 40.7 && x < 44.5 && z < -27.2);
+const TUN = [[-24.2, .1, -10.9, 24.4], [-16.8, -7.2, -1, 26], [-16.6, 71, 24.6, 34.7], [61.5, 71, -36, 34.7]], BAY = (x, z, e) => e > -9 && e < -5 && z > -40 && (x > 61.9 && x < 70.6 && z < -22.6 || x > 40.7 && x < 62 && z < -33.4 || x > 40.7 && x < 47.6 && z < -28.3 || x > 40.7 && x < 44.5 && z < -27.2);
 const garden = (x, z, e) => e > 4 && e < 7 && (x > 54 && x < 70.6 && z > -22.6 && z < 30 || x > 53 && x < 54.6 && z > -12.2 && z < -9.8);
 const outOK = (x, z) => Math.hypot(x, z) < 230 && !(Math.abs(x) < 56.5 && z > -48 && z < 36.4) && !(Math.abs(x) > 12.5 && Math.abs(x) < 51.5 && z > 47.5 && z < 96.5) && !inAnx(x, z) && !TREES.some(([a, b]) => Math.hypot(x - a, z - b) < 2);
 {
@@ -458,6 +469,11 @@ const outOK = (x, z) => Math.hypot(x, z) < 230 && !(Math.abs(x) < 56.5 && z > -4
   const st = new T.CanvasTexture(sc); st.wrapS = st.wrapT = T.RepeatWrapping; st.repeat.set(1, 14); st.colorSpace = T.SRGBColorSpace; // 입구·출구 셔터
   anxDoor.shut = [67.8, 62.8].map(x => { const m = boxIn(g, 4.3, 3.4, .12, x, 1.7, 27.75, S({ map: st, roughness: .5, metalness: .35 })); m.castShadow = true; m.userData.o = 0; Object.assign(m.userData, { top: 3.4, h: 3.4 }); boxIn(g, 4.3, .12, .16, x, 3.36, 27.75, k); return m; });
   for (const x of [38, 42.6, 47.2]) { const m = boxIn(ups[9], 3.8, 3.4, .12, x, -4.7, x == 42.6 ? -28.1 : -27.86, S({ map: st, color: 0x8a9098, roughness: .5, metalness: .4 })); Object.assign(m.userData, { o: 0, top: -3, h: 3.4, vip: 1 }); if (x == 42.6) anxDoor.shut.push(m); }
+  // 회장 차량 가림 셔터: 검문소를 지난 차 기준 정면(서쪽)과 좌측(남쪽). 평소엔 올라가 있다
+  const sm = S({ map: st, color: 0x9aa1a8, roughness: .5, metalness: .4 });
+  for (const [ax, at, a, b] of [['z', 28, -27.9, -21.35], ['z', 28, -20.65, -13.75], ['x', -13.75, 41.4, 49.2]]) { const L = b - a, c = (a + b) / 2, X = ax == 'x';
+    const m = boxIn(ups[9], X ? L : .12, 1, X ? .12 : L, X ? c : at, -4, X ? at : c, sm); boxIn(ups[9], X ? L + .2 : .45, .4, X ? .45 : L + .2, X ? c : at, -2, X ? at : c, k);
+    m.userData = { o: 1, top: -2.2, h: 4.2, box: X ? [a, b, at - .1, at + .1, -6.4, -2] : [at - .1, at + .1, a, b, -6.4, -2] }; vipShut.push(m); }
   B3(52.1, 53.7, -1.57, .7, 31, 32.8, w); B3(52.05, 53.75, -.4, .4, 30.95, 32.85, S({ color: 0x1c2630, roughness: .1, metalness: .5 }), 0); B3(51.9, 53.9, .7, .9, 30.8, 33, w, 0);
   for (const [s, W, x] of [['입구', 2, 67.8], ['출구', 2, 62.8], ['지하 주차장', 4.6, 57.3]]) post(g, sign(s, W, .8, '#24384f', '#ffffff', .62), x, 4.3, 28.06, 0);
 }
@@ -598,7 +614,7 @@ const staff = [];
   for (const [x, z] of [[38, .2], [38, 5.8], [34.2, .4], [42.5, .8], [42.5, 5.2], [50.6, -21.6], [47.8, -21.6], [50.4, -14.3], [48.2, -14.1]]) add(x, z, PI / 2, 1, 9);
   for (const [x, y, z] of [[60.45, -.19, 29.2], [70.3, -.19, 29.2], [65.3, -.15, 29]]) { add(x, z, 0, 1); staff.at(-1).g.position.y = y; }
   for (const s of [-1, 1]) { add(s * 5.6, 23.7, 0, 1); add(s * 12.5, 26.5, 0, 1); add(s * 10.6, 16.6, 0, 1); }
-  add(-2.6, 15.4, 0, 1); add(6.3, 15.6, 0, 1); add(-2.4, 12.6, 0, 1); add(2.6, 12.6, 0, 1); add(16, -9.2, PI / 2, 1, 5); add(24.5, -12.2, 0, 1, 5); add(27.5, -12.2, 0, 1, 5); add(20.8, -17, PI / 2, 1, 5); add(25.4, -24, -PI / 2, 1, 5); add(18.5, -12.1, PI / 2, 1, 6); add(18.5, -9.2, PI / 2, 1, 6); add(18.5, -12.1, PI / 2, 1, 7); add(18.5, -9.2, PI / 2, 1, 7); add(-10.3, -8.3, PI / 2, 1, 7);  add(-13.3, -12.4, 0, 1, 7); add(-16.7, -12.4, 0, 1, 7); add(2.6, -12.2, 0, 1, 5); add(-26.6, -11, 0, 1, 5); add(-18.1, -7.15, PI / 2, 0, 7); add(-18.1, -5.85, PI / 2, 0, 7); add(9.6, 5.5, 0, 0); add(11.4, 5.5, 0, 0);
+  add(-2.6, 15.4, 0, 1); add(6.3, 15.6, 0, 1); add(-2.4, 12.6, 0, 1); add(2.6, 12.6, 0, 1); add(16, -9.2, PI / 2, 1, 5); add(24.5, -12.2, 0, 1, 5); add(27.5, -12.2, 0, 1, 5); add(20.8, -17, PI / 2, 1, 5); add(23.6, -24, -PI / 2, 1, 5); add(18.5, -12.1, PI / 2, 1, 6); add(18.5, -9.2, PI / 2, 1, 6); add(18.5, -12.1, PI / 2, 1, 7); add(18.5, -9.2, PI / 2, 1, 7); add(-10.3, -8.3, PI / 2, 1, 7);  add(2.6, -12.2, 0, 1, 5); add(-26.6, -11, 0, 1, 5); add(-18.1, -7.15, PI / 2, 0, 7); add(-18.1, -5.85, PI / 2, 0, 7); add(9.6, 5.5, 0, 0); add(11.4, 5.5, 0, 0); add(12.6, -22.9, 0, 1); add(15.4, -22.9, 0, 1);
 }
 const me = makePerson(0x1b5fc4); me.visible = false; scene.add(me);
 
@@ -628,9 +644,9 @@ for (let n = 0; n < 5; n++) for (let i = 0; i < 10; i++) { // 에스컬레이터
 for (const s of [-1, 1]) for (const k of [-1, 1]) solid.push([s * 8 + k * 1.7 - .12, s * 8 + k * 1.7 + .12, 26.9, 29.1, 0, 2.6]);
 for (const p of staff) solid.push([p.g.position.x - .25, p.g.position.x + .25, p.g.position.z - .25, p.g.position.z + .25, p.g.position.y, p.g.position.y + 1.8]);
 for (const w of WORKERS) solid.push([w.x - .25, w.x + .25, w.z - .25, w.z + .25, w.y, w.y + 1.5]);
-solid.push([-23.9, -21.25, -32.98, -30.22, -12, 45], [17.85, 20.5, -28.38, -25.62, 28.6, 45], [20.75, 23.45, -35.56, -32.84, -12, 4.6], [21.3, 23.95, .1, 2.7, -7, 34], [21.3, 23.95, 3.3, 5.9, -7, 34]);
+solid.push([-23.9, -21.25, -32.98, -30.22, -12, 45], [17.85, 20.5, -28.6, -25.4, 28.6, 45], [19.79, 23.41, -35.71, -32.09, -12, 4.6], [21.3, 23.95, -.2, 2.95, -7, 34], [21.3, 23.95, 3.05, 6.2, -7, 34]);
 for (const d of doors) if (d.lock) { const k = /서가/.test(d.lock) ? .82 : .1; d.box = d.ax == 'x' ? [d.c - d.w / 2, d.c + d.w / 2, d.at - .1, d.at + k, d.y, d.y + 2.9] : [d.at - .1, d.at + k, d.c - d.w / 2, d.c + d.w / 2, d.y, d.y + 2.9]; solid.push(d.box); }
-solid.push(...ANX, ...XS); secret.box = [-19, -18, -22.2, -19.8, FL[7], FL[7] + 2.6]; solid.push(secret.box);
+solid.push(...ANX, ...XS, ...vipShut.map(m => m.userData.box)); secret.box = [-19, -18, -22.2, -19.8, FL[7], FL[7] + 2.6]; solid.push(secret.box);
 const body = FL.map((y, i) => solid.filter(b => b[5] > y + .3 && b[4] < (i == 8 ? -9 : i == 9 ? -2 : FL[i + 1] < 0 ? 45 : FL[i + 1]) + 1.7 && b[5] - b[4] > .04));
 const at = e => { if (e < -9) return 8; if (e < -3) return 9; let i = 7; while (i && FL[i] > e + .25) i--; return i; };
 const inCar = (o, x, z, q) => { const c = Math.cos(o.h), s = Math.sin(o.h), dx = x - o.x, dz = z - o.z; return Math.abs(dx * c - dz * s) < .95 + q && Math.abs(dx * s + dz * c) < 2.4 + q; };
@@ -808,7 +824,7 @@ mc.onclick = e => {
   const r = mc.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 112 - 56, z = (e.clientY - r.top) / r.height * 74 - 37;
   const lv = walk ? lvl(elev) + 1 : floor, s = SP.filter(o => o.f == lv).sort((a, b) => Math.hypot(a.x - x, a.z - z) - Math.hypot(b.x - x, b.z - z))[0];
   if (!s) return;
-  if (walk) enter({ ...s, sx: x, sz: z, yaw }); else s.li.click();
+  enter({ ...s, sx: x, sz: z, yaw: walk ? yaw : 0 });
 };
 
 /* ---------- 루프 ---------- */
@@ -822,39 +838,37 @@ addEventListener('resize', size); size();
 const ck = new T.Clock(), v = V(); let frames = 0, slow = 0;
 const near = (d, x, z, y) => { if (Math.abs(y - d.y) > 2) return false; const along = d.ax == 'x' ? x - d.c : z - d.c, across = d.ax == 'x' ? z - d.at : x - d.at; return Math.abs(along) < d.w / 2 + 1 && Math.abs(across) < 3; };
 
-const near2 = () => { if (!walk || ride) return null; const i = lvl(elev), k = i ? 2.3 : -2.3; return Math.abs(elev - FL[i]) < .1 ? lifts.find(l => l.stops.includes(i) && !(l.lab && !i && pos.z > -32.9) && Math.hypot(pos.x - l.cx - k, pos.z - l.z) < 2.6) : null; };
+const near2 = () => { if (!walk || ride) return null; const i = lvl(elev); return Math.abs(elev - FL[i]) < .1 ? lifts.find(l => l.stops.includes(i) && !(l.lab && !i && pos.z > -31.9) && Math.hypot(pos.x - l.cx - (i ? 1 : -1) * (2.3 + 1.3 * (l.k - 1)), pos.z - l.z) < 2.6) : null; };
 let liftOn = null;
-const liftUI = () => { const l = near2(); if (l == liftOn) return; liftOn = l; $('#lift').hidden = !l; if (l) [...$('#lift').querySelectorAll('button')].forEach((b, i) => { b.disabled = i == lvl(elev); b.hidden = !l.stops.includes(i); if (i == 6) b.textContent = l.ex ? 7 : 'R'; }); if (l) $('#lift b').textContent = l.vip ? '회장 전용 엘리베이터' : l.lab ? '연구원 전용 엘리베이터' : l.ex ? '임원 전용 엘리베이터' : '엘리베이터'; };
+const liftUI = () => { const n = near2(), l = n && n.called && n.o > .9 ? n : null; if (l == liftOn) return; liftOn = l; $('#lift').hidden = !l; if (l) [...$('#lift').querySelectorAll('button')].forEach((b, i) => { b.disabled = i == lvl(elev); b.hidden = !l.stops.includes(i); if (i == 6) b.textContent = l.ex ? 7 : 'R'; }); if (l) $('#lift b').textContent = l.vip ? '회장 전용 엘리베이터' : l.lab ? '연구원 전용 엘리베이터' : l.ex ? '임원 전용 엘리베이터' : '엘리베이터'; };
 for (let n = 1; n <= 10; n++) { const b = document.createElement('button'); b.textContent = n == 10 ? 'B1' : n == 9 ? 'B2' : n == 7 ? 'R' : n; b.setAttribute('aria-label', FN(n) + '으로'); b.onclick = () => goLift(n - 1); $('#lift div').append(b); }
 function goLift(to) { const l = near2(); if (!l || to == lvl(elev)) return; ride = { l, to, from: lvl(elev), st: 0, open: 0 }; dest = null; keys.clear(); R.domElement.focus(); }
 function stepRide(dt) {
   const { l, to, from } = ride, move = x => { const d = Math.hypot(x - pos.x, l.z - pos.z), q = 1.9 * dt; if (d < q) { pos.x = x; pos.z = l.z; return true; } pos.x += (x - pos.x) / d * q; pos.z += (l.z - pos.z) / d * q; return false; };
-  const car = i => { // 부드럽게 출발하고 멈춘다
-    const d = FL[i] - l.y, want = Math.sign(d) * Math.min(5, Math.sqrt(2 * 2.2 * Math.abs(d)) + .05); l.v += Math.sign(want - l.v) * Math.min(Math.abs(want - l.v), 4 * dt);
-    if (Math.abs(d) < .03 || Math.abs(l.v * dt) >= Math.abs(d)) { l.y = FL[i]; l.v = 0; return true; } l.y += l.v * dt; return false; };
+  const car = i => liftGo(l, i, dt);
   if (ride.st == 0) { // 한 걸음 물러나 문을 보고 기다린다
-    const back = move(l.cx + (from ? l.vip ? 2.4 : 3.3 : -3.3)); let a = (from ? PI / 2 : -PI / 2) - yaw; a = Math.atan2(Math.sin(a), Math.cos(a)); yaw += a * Math.min(1, dt * 4); pitch *= 1 - Math.min(1, dt * 3);
+    const K = 1.3 * (l.k - 1), back = move(l.cx + (from ? l.vip ? 2.4 : 3.3 + K : -3.3 - K)); let a = (from ? PI / 2 : -PI / 2) - yaw; a = Math.atan2(Math.sin(a), Math.cos(a)); yaw += a * Math.min(1, dt * 4); pitch *= 1 - Math.min(1, dt * 3);
     const here = Math.abs(l.y - FL[from]) < .03 || (l.o == 0 && car(from)); if (here && back && Math.abs(a) < .1) { ride.st = 1; ding(); } }
   else if (ride.st == 1) { ride.open = 1; if (l.o == 1) ride.st = 2; }
   else if (ride.st == 2) { if (move(l.cx)) ride.st = 3; }
   else if (ride.st == 3) { ride.open = 0; let a = (to ? -PI / 2 : PI / 2) - yaw; a = Math.atan2(Math.sin(a), Math.cos(a)); yaw += a * Math.min(1, dt * 4); if (l.o == 0) ride.st = 4; }
   else if (ride.st == 4) { if (car(to)) { ride.st = 5; ding(); } elev = l.y; }
   else if (ride.st == 5) { ride.open = 1; if (l.o == 1) ride.st = 6; }
-  else if (move(l.cx + (to ? 2.6 : -2.6))) { elev = FL[to]; ride = null; const n = lvl(elev) + 1; setFloor(n); where(floorName(n)); SP.forEach(o => o.li.classList.remove('on')); }
+  else if (move(l.cx + (to ? 2.6 + 1.3 * (l.k - 1) : -2.6 - 1.3 * (l.k - 1)))) { elev = FL[to]; ride = null; l.called = 0; const n = lvl(elev) + 1; setFloor(n); where(floorName(n)); SP.forEach(o => o.li.classList.remove('on')); }
   if (ride) { setCast(lvl(elev)); tip(ride.st == 0 ? '엘리베이터를 기다리는 중' : (to == 6 && !l.vip && !l.ex ? '옥상' : FN(to + 1)) + '으로 갑니다'); } else tip((to == 6 && !l.vip && !l.ex ? '옥상' : FN(to + 1)) + '에 도착했습니다');
 }
 // 회장실 책장
 let escV = 0, act = null; const push = () => { secret.want = 1; FX.book(1); };
 $('#secret').onclick = () => act?.fn();
 const beep = fs => FX.beep(fs);
-const LOCK = { '임원 구역': ['신원 확인 받기 (E)', '신원이 확인되었습니다. 들어가셔도 됩니다', () => lvl(elev) == 5 ? pos.z < -13 : pos.x < 17.6], '출입 통제': ['인터폰으로 출입 요청 (E)', '비서가 출입을 허가했습니다', () => pos.x < -10.9], '회장실': ['비서에게 출입 요청 (E)', '비서가 문을 열어 주었습니다', () => pos.z < -12.8], '연구 서가': ['책장 살펴보기 (E)', '책장이 열립니다', () => pos.z < -32.7] };
+const LOCK = { '임원 구역': ['신원 확인 받기 (E)', '신원이 확인되었습니다. 들어가셔도 됩니다', () => lvl(elev) == 5 ? pos.z < -13 : pos.x < 17.6], '출입 통제': ['인터폰으로 출입 요청 (E)', '비서가 출입을 허가했습니다', () => pos.x < -10.9], '회장실': ['비서에게 출입 요청 (E)', '비서가 문을 열어 주었습니다', () => pos.z < -12.8], '연구 서가': ['책장 살펴보기 (E)', '책장이 열립니다', () => pos.z < -31.8] };
 const tryLock = d => { const k = LOCK[d.lock]; if (k) { const inside = k[2](); beep([880, 1320]); d.unlocked = 1; tip(inside ? '문이 열렸습니다' : k[1]); } else if (d.lock == 501) { beep([1200, 1500, 1800]); d.unlocked = 1; tip('501호 도어록이 열렸습니다'); } else { beep([300, 300]); tip(d.lock + '호는 다른 연구원의 방이라 잠겨 있습니다'); } };
 function stepSecret(dt) {
   const d = walk && !ride && lvl(elev) == 7 ? Math.hypot(pos.x + 18.4, pos.z + 21) : 99, inS = d < 99 && pos.x < -19.2 && pos.x > -24.2 && pos.z < -8.5;
   if (secret.want && d > 8 && !inS) secret.want = 0;
   secret.o += Math.sign(secret.want - secret.o) * Math.min(Math.abs(secret.want - secret.o), dt * .7); const e = secret.o * secret.o * (3 - 2 * secret.o);
   secret.g.rotation.y = PI / 2 + e * 1.75; secret.box[4] = secret.o > .6 ? -99 : FL[7]; secret.box[5] = secret.o > .6 ? -98 : FL[7] + 2.6;
-  const lk = walk && !ride ? doors.find(q => /서가/.test(q.lock) && !q.unlocked && Math.abs(elev - q.y) < .2 && (q.ax == 'x' ? Math.hypot(pos.x - q.c, pos.z - q.at) : Math.hypot(pos.x - q.at, pos.z - q.c)) < 1.7) : null, cq = cargoAct() ?? cctvAct(), id = cq ? cq.id : d < (inS ? 3 : 1.7) && (inS || pos.x > -18.5) && !secret.want && !ride ? 'book' : lk?.lock ?? (walk && !ride && (pcNear = SCR.find(s => { const x = s.x - pos.x, z = s.z - pos.z, q = Math.hypot(x, z); return s.y - elev > .3 && s.y - elev < 1.6 && q < 2.3 && -x * Math.sin(yaw) - z * Math.cos(yaw) > q * .8; })) ? 'pc' : curOn && Math.hypot(pos.x - curOn.p.position.x, pos.z - curOn.p.position.z) < 1.9 ? 'cur' : null);
+  const lk = walk && !ride ? doors.find(q => /서가/.test(q.lock) && !q.unlocked && Math.abs(elev - q.y) < .2 && (q.ax == 'x' ? Math.hypot(pos.x - q.c, pos.z - q.at) : Math.hypot(pos.x - q.at, pos.z - q.c)) < 1.7) : null, cq = cargoAct() ?? liftAct() ?? cctvAct(), id = cq ? cq.id : d < (inS ? 3 : 1.7) && (inS || pos.x > -18.5) && !secret.want && !ride ? 'book' : lk?.lock ?? (walk && !ride && (pcNear = SCR.find(s => { const x = s.x - pos.x, z = s.z - pos.z, q = Math.hypot(x, z); return s.y - elev > .3 && s.y - elev < 1.6 && q < 2.3 && -x * Math.sin(yaw) - z * Math.cos(yaw) > q * .8; })) ? 'pc' : curOn && Math.hypot(pos.x - curOn.p.position.x, pos.z - curOn.p.position.z) < 1.9 ? 'cur' : null);
   if (id != (act?.id ?? null)) { act = id == null ? null : cq ? cq : id == 'book' ? { id, text: inS ? '책장 문 열고 나가기 (E)' : '책장 살펴보기 (E)', fn: push } : id == 'cur' ? { id, text: '커튼 버튼 누르기 (E)', fn: nextCurtain } : id == 'pc' ? { id, text: '컴퓨터 사용 (E)', fn: openPc } : { id, text: LOCK[id] ? (LOCK[id][2]() ? '문 열기 (E)' : LOCK[id][0]) : id + '호 도어록 열기 (E)', fn: () => tryLock(lk) }; $('#secret').hidden = !act; if (act) $('#secret').textContent = act.text; }
   if (inS != !!secret.in) { secret.in = inS; where(inS ? '비밀공간' : '회장실'); if (inS) tip('아무도 모르는 회장의 비밀공간입니다'); }
 }
@@ -957,7 +971,18 @@ const plat = new T.Group(), hatch = [-1, 1].map(() => new T.Mesh(BOX, S({ color:
 let drive = false, chase = null; const JP = jeep.g.position, fleet = [{ g: limo, name: '회장 차량', x: JP.x, y: JP.y, z: JP.z, h: PI }, ...CARS]; let cur = fleet[0];
 const CP = [['b', 1.85, .6, 4.4, 0, .6, 0], ['b', 1.65, .55, 2.4, 0, 1.175, .1, 0x2b3640], ...[[-1, -1], [-1, 1], [1, -1], [1, 1]].map(([a, b]) => ['s', .3, .68, .68, a * .82, .34, b * 1.35, 0x1c2229]), ...[-1, 1].map(a => ['b', .38, .13, .04, a * .62, .645, -2.21, 0xfff0d0, 1]), ...[-1, 1].map(a => ['b', .38, .13, .04, a * .62, .645, 2.21, 0xd8302a, 1])], SPH = new T.SphereGeometry(.5, 16, 12), carIM = [];
 { const m = new T.Matrix4(), a = new T.Matrix4(), q = new T.Quaternion(), c = new T.Color(); for (const [k, w, h, d, x, y, z, col, glow] of CP) { const im = new T.InstancedMesh(k == 's' ? SPH : BOX, glow ? new T.MeshBasicMaterial() : S({ roughness: .5 }), CARS.length); CARS.forEach((o, i) => { a.compose(V(o.x, o.y, o.z), q.setFromAxisAngle(V(0, 1, 0), o.h), V(1, 1, 1)); m.compose(V(x, y, z), q.identity(), V(w, h, d)); im.setMatrixAt(i, a.multiply(m)); im.setColorAt(i, c.setHex(col ?? o.c)); }); im.frustumCulled = false; im.receiveShadow = true; ups[9].add(im); carIM.push(im); } }
-const boxOf = o => { const c = Math.abs(Math.cos(o.h)), s = Math.abs(Math.sin(o.h)), w = c * .95 + s * 2.4, l = s * .95 + c * 2.4; (o.box ??= []).splice(0, 6, o.x - w, o.x + w, o.z - l, o.z + l, o.y, o.y + 1.5); };
+const boxOf = o => { const c = Math.abs(Math.cos(o.h)), s = Math.abs(Math.sin(o.h)), A = o.hw ?? .95, B = o.hl ?? 2.4, w = c * A + s * B, l = s * A + c * B; (o.box ??= []).splice(0, 6, o.x - w, o.x + w, o.z - l, o.z + l, o.y, o.y + 1.5); };
+// 회장 주차장: 회장 차량 다섯 종류 (리무진 · 방탄 SUV · 스포츠카 · 의전 밴 · 오프로더)
+{ const mk = (name, x, z, h, col, L, W, bh, by, cw, ch, cl, cz, wr, gc = 0x1c2630) => { const g = new T.Group(), b = S({ color: col, roughness: .25, metalness: .55 }), gl = S({ color: gc, roughness: .08, metalness: .6 }), cr = S({ color: 0xc6cbd0, roughness: .2, metalness: .8 }), tr = S({ color: 0x1c2229 });
+    boxIn(g, W, bh, L, 0, by, 0, b); boxIn(g, cw, ch, cl, 0, by + bh / 2 + ch / 2 - .02, cz, gl); boxIn(g, cw - .06, .06, cl - .1, 0, by + bh / 2 + ch, cz, b); boxIn(g, W * .75, .14, .06, 0, by, -L / 2, cr);
+    for (const sx of [-1, 1]) { boxIn(g, .36, .12, .05, sx * (W / 2 - .3), by + .12, -L / 2 - .01, led); boxIn(g, .36, .12, .05, sx * (W / 2 - .3), by + .12, L / 2 + .01, new T.MeshBasicMaterial({ color: 0xd8302a }));
+      for (const wz of [-L / 2 + wr + .5, L / 2 - wr - .5]) { const w = new T.Mesh(new T.CylinderGeometry(wr, wr, .3, 24), tr), c = new T.Mesh(new T.CylinderGeometry(wr * .55, wr * .55, .32, 16), cr); for (const m of [w, c]) { m.rotation.z = PI / 2; m.position.set(sx * (W / 2 - .1), wr, wz); g.add(m); } } }
+    g.traverse(m => m.castShadow = true); g.rotation.order = 'YXZ'; g.position.set(x, FL[8], z); g.rotation.y = h; inner.add(g); fleet.push({ g, name, x, y: FL[8], z, h, hw: W / 2, hl: L / 2 }); return g; };
+  mk('회장 리무진', -3.2, 9.5, PI, 0x14181d, 7.2, 2, .6, .65, 1.8, .55, 4.6, .3, .4);
+  mk('회장 방탄 SUV', -3.2, 1, PI, 0x2b3138, 5.2, 2.1, .9, .85, 1.95, .7, 3, .4, .48);
+  mk('회장 스포츠카', -21.2, 1, 0, 0x8a1f24, 4.6, 2, .45, .5, 1.6, .4, 1.9, .3, .36, 0x111820);
+  mk('회장 의전 밴', -21.2, 8.6, 0, 0x1b2330, 5.4, 2.05, 1.5, 1.1, 2, .5, 3.4, .5, .4);
+  const off = mk('회장 오프로더', -21.2, 16.2, 0, 0x3d4a3a, 4.8, 2.05, 1.05, .95, 1.95, .8, 2.6, .5, .5); boxIn(off, .9, .9, .25, 0, 1.4, 2.5, S({ color: 0x1c2229 })); }
 for (const o of fleet) { boxOf(o); o.box.car = o; body.forEach(b => b.push(o.box)); }
 // 처음 타는 차는 묶음에서 꺼내 움직이는 차로 바꾼다
 const takeCar = o => { if (!o.g) { o.g = new T.Group(); o.g.rotation.order = 'YXZ'; for (const [k, w, h, d, x, y, z, col, glow] of CP) { const m = new T.Mesh(k == 's' ? SPH : BOX, glow ? new T.MeshBasicMaterial({ color: col }) : S({ color: col ?? o.c, roughness: .5 })); m.scale.set(w, h, d); m.position.set(x, y, z); o.g.add(m); } inner.add(o.g); const z = new T.Matrix4().makeScale(0, 0, 0), i = CARS.indexOf(o); for (const im of carIM) { im.setMatrixAt(i, z); im.instanceMatrix.needsUpdate = true; } } cur = o; JP.set(o.x, o.y, o.z); jeep.h = o.h; jeep.v = 0; jeep.g.rotation.set(0, o.h, 0, 'YXZ'); };
@@ -986,7 +1011,9 @@ const cargoAct = () => {
 const runCargo = dt => {
   if (cg.busy) { const s = Math.sign(cg.to - cg.y), on = jeepOn(), was = lvl(elev); cg.y += s * Math.min(Math.abs(cg.to - cg.y), dt * 2.4); if (on) JP.y = cg.y; for (const o of fleet) if (o != cur && o.g && onPlat(o.x, o.z) && Math.abs(o.y - cg.y) < .5) { o.y = o.g.position.y = cg.y; boxOf(o); } if (cg.carry) { elev = cg.y; if (walk && was != lvl(elev)) newFloor(); } if (cg.y == cg.to) { cg.busy = cg.carry = false; FX.land(); } }
   for (const m of anxDoor.shut) { const { o, top, h, vip } = m.userData, n = walk && Math.abs(pos.x - m.position.x) < 5 && (vip ? elev > -9 && elev < -5 : elev > -5 && elev < 1) && Math.abs(pos.z - m.position.z) < (vip ? 8 : drive ? 15 : 7) ? 1 : 0, q = o + Math.sign(n - o) * Math.min(Math.abs(n - o), dt * .9); if (q != o && (o == 0 || o == 1)) FX.fire(.4); m.userData.o = q; m.scale.y = Math.max(.02, h * (1 - q)); m.position.y = top - m.scale.y / 2; }
-  plat.position.y = cg.y; const q = cg.y > -11 ? 1 : 0; cg.u += Math.sign(q - cg.u) * Math.min(Math.abs(q - cg.u), dt * .8); hatch.forEach((m, i) => m.position.set(CX, -6.395 + cg.u * .02, CZ + (i ? 1 : -1) * (1.525 + cg.u * 3.1))); pit.visible = cg.u > 0 && (elev > -7 || !walk);
+  { const zone = (x, z, y) => y > -7.5 && y < -5 && (x > 27.9 && x < 49.8 && z > -28.3 && z < -13.6 || x >= 49.8 && x < 56 && z > -22.5 && z < -14 || BAY(x, z, y) || x > 40.6 && x < 47.7 && z > -37 && z <= -28.3), hide = fleet.some(o => /^회장/.test(o.name ?? '') && zone(o.x, o.z, o.y)); // 회장 차량이 비밀 구역을 드나들 때만 내린다
+    for (const m of vipShut) { const u = m.userData, w = hide ? 0 : 1, q = u.o + Math.sign(w - u.o) * Math.min(Math.abs(w - u.o), dt * 1.1); if (q != u.o && (u.o == 0 || u.o == 1)) FX.fire(.5); u.o = q; m.scale.y = Math.max(.02, u.h * (1 - q)); m.position.y = u.top - m.scale.y / 2; u.box[4] = q < .6 ? -6.4 : -99; u.box[5] = q < .6 ? -2 : -98; } }
+  plat.position.y = cg.y; const q = cg.y > -11 ? 1 : 0; cg.u += Math.sign(q - cg.u) * Math.min(Math.abs(q - cg.u), dt * .8); hatch.forEach((m, i) => m.position.set(CX, -6.395 + cg.u * .07, CZ + (i ? 1 : -1) * (1.525 + cg.u * 3.1))); pit.visible = cg.u > 0 && (elev > -7 || !walk);
   syncCar();
 };
 const syncCar = () => { cur.x = JP.x; cur.y = JP.y; cur.z = JP.z; cur.h = jeep.h; cur.g.position.copy(JP); cur.g.rotation.copy(jeep.g.rotation); boxOf(cur); if (drive) cur.box[4] = cur.box[5] = -99; };
@@ -1034,7 +1061,7 @@ function tick() {
         const al = Math.abs((d.ax == 'x' ? pos.x : pos.z) - d.c), ac = Math.abs((d.ax == 'x' ? pos.z : pos.x) - d.at), sf = walk && Math.abs(elev - d.y) < .5;
         if (d.lock && !d.unlocked && sf && !ride && Math.hypot(al, ac) < 2.1 && !/서가/.test(d.lock)) { d.unlocked = 1; beep([1200, 1600]); tip('회장님, 출입이 확인되었습니다'); }
         if (d.unlocked && (!sf || Math.hypot(al, ac) > 3.5)) d.unlocked = 0;
-        const w = d.lock ? d.unlocked || 0 : sf && al < 1.1 && ac < 1.5 ? 1 : 0; d.o += Math.sign(w - d.o) * Math.min(Math.abs(w - d.o), dt * 1.9); d.pivot.rotation.y = d.sw * 1.6 * d.o * d.o * (3 - 2 * d.o);
+        const w = d.lock ? d.unlocked || 0 : sf && al < 1.5 && ac < 2.4 ? 1 : 0; d.o += Math.sign(w - d.o) * Math.min(Math.abs(w - d.o), dt * 1.9); d.pivot.rotation.y = d.sw * 1.6 * d.o * d.o * (3 - 2 * d.o);
         if (d.box) { d.box[4] = d.o > .5 ? -99 : d.y; d.box[5] = d.o > .5 ? -98 : d.y + 2.9; }
         continue;
       }
@@ -1058,4 +1085,4 @@ function tick() {
 setNight(false); setFloor(1); dirty();
 { const [p, t] = target(); cam.position.copy(p); oc.target.copy(t); }
 R.compileAsync(scene, cam).catch(() => {}).finally(() => { const b = $('#enter'); b.disabled = false; b.textContent = '연구소 들어가기'; R.setAnimationLoop(tick); });
-window.__t = { setPitch: p => pitch = p, fleet, cctv, cctvPick, cg, jeep, cargoGo, getOn, getOff, act: () => act, SCR, WORKERS, closePc, drapes, lvl, rideNow: () => ride,  pos, cam, ao, free, SP, ground, F2, FL, goLift, lifts, secret, push, doors, FEED,  floors, el: () => elev, look: (x, z, f, y) => { enter({ ...SP[0], f, sx: x, sz: z, yaw: y }); } };
+window.__t = { vipShut, doors, oc, solid, V3: (x, y, z) => new T.Vector3(x, y, z), PY: f => PY(f), setPitch: p => pitch = p, fleet, cctv, cctvPick, cg, jeep, cargoGo, getOn, getOff, act: () => act, SCR, WORKERS, closePc, drapes, lvl, rideNow: () => ride,  pos, cam, ao, free, SP, ground, F2, FL, goLift, lifts, secret, push, doors, FEED,  floors, el: () => elev, look: (x, z, f, y) => { enter({ ...SP[0], f, sx: x, sz: z, yaw: y }); } };
